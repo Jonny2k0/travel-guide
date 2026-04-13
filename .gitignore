@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+
+# IDE
+.idea/
+
+# Secrets
+.env
+
+# Runtime-Daten
+data/sessions/
+data/logs/
+data/trip_history/
+
+# Claude Code user-local
+.claude/settings.local.json
+
+# Pytest
+.pytest_cache/

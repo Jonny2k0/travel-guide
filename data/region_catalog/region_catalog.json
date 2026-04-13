@@ -1,0 +1,1803 @@
+[
+  {
+    "name": "Lofoten",
+    "land": "Norwegen",
+    "beschreibung": "Spektakuläre Fjorde und Berge nördlich des Polarkreises. Abgelegene Strände, Mitternachtssonne im Sommer.",
+    "tourcharakter": "alpin, Küste, abgelegen",
+    "tags": [
+      "fern",
+      "abgelegen",
+      "autark",
+      "küste",
+      "wildcamping-grauzone",
+      "alpin",
+      "wasserzugang-gut",
+      "mitternachtssonne"
+    ],
+    "beste_monate": [
+      6,
+      7,
+      8
+    ],
+    "akzeptable_monate": [
+      5,
+      9
+    ],
+    "anreise_hub": "Bodø",
+    "schwierigkeit": "mittel-schwer",
+    "image_url": "https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Munkebu & Kvalvika Rundtour",
+        "distanz_km": 24,
+        "dauer_tage": 2,
+        "hoehenmeter_auf": 1100,
+        "hoehenmeter_ab": 1100,
+        "hoechster_punkt_m": 600,
+        "beschreibung": "Rundwanderung über die Munkebu-Hütte zum versteckten Kvalvika-Strand. Steile Aufstiege, grandiose Ausblicke.",
+        "etappen": [
+          "Fredvang → Munkebu-Hütte (8km, +600hm)",
+          "Munkebu → Kvalvika → Fredvang (16km)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      },
+      {
+        "name": "Ryten & Kvalvika",
+        "distanz_km": 10,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 540,
+        "hoehenmeter_ab": 540,
+        "hoechster_punkt_m": 543,
+        "beschreibung": "Tageswanderung zum Ryten-Gipfel mit Blick auf den Kvalvika-Strand. Ikonisches Lofoten-Motiv.",
+        "etappen": [
+          "Fredvang Parkplatz → Ryten → Kvalvika → zurück"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Reinebringen",
+        "distanz_km": 3.2,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 450,
+        "hoehenmeter_ab": 450,
+        "hoechster_punkt_m": 448,
+        "beschreibung": "Steiler Aufstieg über Steintreppen zum ikonischsten Aussichtspunkt der Lofoten. Blick auf Reine und die Fjorde.",
+        "etappen": [
+          "Reine Parkplatz → Reinebringen Gipfel → zurück (3.2km, 1.5h)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Küstenpfad Å–Reine",
+        "distanz_km": 18,
+        "dauer_tage": 2,
+        "hoehenmeter_auf": 600,
+        "hoehenmeter_ab": 600,
+        "hoechster_punkt_m": 350,
+        "beschreibung": "Küstenwanderung durch die malerischsten Fischerdörfer der Lofoten. Flach bis hügelig, spektakuläre Küste.",
+        "etappen": [
+          "Å → Sørvågen → Moskenes (9km)",
+          "Moskenes → Hamnøy → Reine (9km)"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/lr/lrgmmtnwyphy2fq576g3did4brtcz16-p291485660-full/183897f464a?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/lr/lrgmmtnwyphy2fq576g3did4brtcz16-p291485660-full/183897f464a?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/15/1582duw83usi0y35zsd9vpl0s5ecnij0z-p585273238-full/19716f548cb?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Hardangervidda",
+    "land": "Norwegen",
+    "beschreibung": "Europas größte Hochebene. Weite, baumlose Flächen mit Seen und Rentieren. DNT-Hüttennetz.",
+    "tourcharakter": "Hochebene, weit, exponiert",
+    "tags": [
+      "fern",
+      "weit",
+      "abgelegen",
+      "hochebene",
+      "hütten",
+      "wasserzugang-gut",
+      "wildcamping-legal",
+      "hütten-vorhanden"
+    ],
+    "beste_monate": [
+      7,
+      8
+    ],
+    "akzeptable_monate": [
+      6,
+      9
+    ],
+    "anreise_hub": "Oslo / Bergen",
+    "schwierigkeit": "mittel",
+    "image_url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Hardangervidda-Durchquerung",
+        "distanz_km": 75,
+        "dauer_tage": 5,
+        "hoehenmeter_auf": 1800,
+        "hoehenmeter_ab": 2100,
+        "hoechster_punkt_m": 1400,
+        "beschreibung": "Klassische West-Ost-Durchquerung von Finse nach Kinsarvik. Weite Hochebene, Seen, Rentierherden.",
+        "etappen": [
+          "Finse → Krækkja (18km)",
+          "Krækkja → Litlos (15km)",
+          "Litlos → Torehytten (14km)",
+          "Torehytten → Hedlo (13km)",
+          "Hedlo → Kinsarvik (15km)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Trolltunga-Rundwanderung",
+        "distanz_km": 28,
+        "dauer_tage": 2,
+        "hoehenmeter_auf": 900,
+        "hoehenmeter_ab": 900,
+        "hoechster_punkt_m": 1180,
+        "beschreibung": "Zur beruehmten Trollzunge ueber dem Ringedalsvatnet. Steil aber lohnend.",
+        "etappen": [
+          "Skjeggedal - Trolltunga (14km, +800hm)",
+          "Zurueck gleiche Route oder via Tyssedal"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      },
+      {
+        "name": "Rallarvegen Wander-Abschnitt",
+        "distanz_km": 22,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 200,
+        "hoehenmeter_ab": 900,
+        "hoechster_punkt_m": 1340,
+        "beschreibung": "Ehemaliger Arbeiterweg der Bergenbahn. Abwärts von Finse nach Flåm mit Blick auf Wasserfälle und Fjorde.",
+        "etappen": [
+          "Finse → Myrdal → Flåm (22km, meist bergab)"
+        ],
+        "schwierigkeit": "leicht"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/q6/q659p3rihxh31dc9cthytw6x84axsgrc8-p285025016-full/1831d491f46?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/nz/nzwsh8soh2e61a3fjxde6wy55hq8f87b-p628846812-full/198cd24a83a?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/nz/nzwsh8soh2e61a3fjxde6wy55hq8f87b-p628846812-full/198cd24a83a?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Kungsleden (Nordteil)",
+    "land": "Schweden",
+    "beschreibung": "Königsweg durch Lappland. Abisko bis Nikkaluokta, arktische Landschaft, Hütten alle 15-20 km.",
+    "tourcharakter": "Fernwanderweg, arktisch, Hütten",
+    "tags": [
+      "fern",
+      "abgelegen",
+      "fernwanderweg",
+      "arktisch",
+      "hütten",
+      "wasserzugang-gut",
+      "wildcamping-legal",
+      "hütten-vorhanden"
+    ],
+    "beste_monate": [
+      7,
+      8
+    ],
+    "akzeptable_monate": [
+      6,
+      9
+    ],
+    "anreise_hub": "Kiruna",
+    "schwierigkeit": "mittel",
+    "image_url": "https://images.unsplash.com/photo-1465188162913-8fb5709d6d57?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Kungsleden Abisko–Nikkaluokta",
+        "distanz_km": 105,
+        "dauer_tage": 6,
+        "hoehenmeter_auf": 2400,
+        "hoehenmeter_ab": 2600,
+        "hoechster_punkt_m": 1140,
+        "beschreibung": "Der klassische Nordteil des Kungsleden. Durch das Abiskojåkka-Tal, vorbei am Kebnekaise.",
+        "etappen": [
+          "Abisko → Abiskojaure (15km)",
+          "Abiskojaure → Alesjaure (20km)",
+          "Alesjaure → Tjäktja (13km)",
+          "Tjäktja → Sälka (12km)",
+          "Sälka → Singi (14km)",
+          "Singi → Nikkaluokta (31km)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Kebnekaise-Besteigung",
+        "distanz_km": 38,
+        "dauer_tage": 2,
+        "hoehenmeter_auf": 1800,
+        "hoehenmeter_ab": 1800,
+        "hoechster_punkt_m": 2097,
+        "beschreibung": "Schwedens hoechster Gipfel. Westroute ohne Gletscherausruestung machbar.",
+        "etappen": [
+          "Nikkaluokta - Kebnekaise Fjaellstation (19km)",
+          "Fjaellstation - Gipfel - zurueck (19km)"
+        ],
+        "schwierigkeit": "schwer"
+      },
+      {
+        "name": "Abisko-Rundtour (Lapporten)",
+        "distanz_km": 20,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 500,
+        "hoehenmeter_ab": 500,
+        "hoechster_punkt_m": 900,
+        "beschreibung": "Tagesrundwanderung zum berühmten U-förmigen Lapporten-Tal. Blick auf das Tor Lapplands.",
+        "etappen": [
+          "Abisko Turiststation → Lapporten → Björkliden → zurück (20km)"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/y8/y8oqtbwyhtor1or5ys4c4cpf34ngc0z4h-p371045597-full/1897512bed1?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/at/atx0nkkq14kmra1w26o3wtq053oqnggf-p504007019-full/191af4faeaa?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/16/16nvoi8ytntws6zkw3lmnzm8b5i7o4wxn-p635613550-full/1990bfc446d?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Sarek-Nationalpark",
+    "land": "Schweden",
+    "beschreibung": "Letzte Wildnis Europas. Keine markierten Wege, keine Hütten, Flussquerungen. Für erfahrene Trekker.",
+    "tourcharakter": "Wildnis, weglos, anspruchsvoll",
+    "tags": [
+      "fern",
+      "anspruchsvoll",
+      "abgelegen",
+      "autark",
+      "weglos",
+      "wasserzugang-gut",
+      "wildnis",
+      "wildcamping-legal"
+    ],
+    "beste_monate": [
+      7,
+      8
+    ],
+    "akzeptable_monate": [
+      6,
+      9
+    ],
+    "anreise_hub": "Gällivare / Jokkmokk",
+    "schwierigkeit": "schwer",
+    "image_url": "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Rapadalen-Durchquerung",
+        "distanz_km": 80,
+        "dauer_tage": 7,
+        "hoehenmeter_auf": 3200,
+        "hoehenmeter_ab": 3200,
+        "hoechster_punkt_m": 1500,
+        "beschreibung": "Weglose Durchquerung durch das Rapatal. Flussquerungen, Deltalandschaft, Gletscher. Erfordert Erfahrung und Karte/Kompass.",
+        "etappen": [
+          "Saltoluokta → Sitojaure (Boot)",
+          "Sitojaure → Aktse (22km)",
+          "Aktse → Skierfe-Aussicht",
+          "Aktse → Rapaselet (20km)",
+          "Rapaselet → Njåtsosvágge (18km)",
+          "→ Kvikkjokk (20km)"
+        ],
+        "schwierigkeit": "schwer"
+      },
+      {
+        "name": "Padjelanta-Durchquerung",
+        "distanz_km": 65,
+        "dauer_tage": 5,
+        "hoehenmeter_auf": 1800,
+        "hoehenmeter_ab": 1800,
+        "hoechster_punkt_m": 1200,
+        "beschreibung": "Alternativroute durch den benachbarten Padjelanta-Nationalpark. Weite Hochebenen, Seen, STF-Hütten vorhanden.",
+        "etappen": [
+          "Kvikkjokk → Njunjes (15km)",
+          "→ Tarrekaise (13km)",
+          "→ Staloluokta (12km)",
+          "→ Arrenjarka (13km)",
+          "→ Ritsem (12km)"
+        ],
+        "schwierigkeit": "mittel"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1a/1a3d6zlawtqq7ykbx4bujmt2n51z8c63j-p483654838-full/190d1a13f7f?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1b/1br65fty24dxnlsyrp7h96uey4p74vpmv-p389471944-full/18a59a2f5cd?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/19/19s2x16ctbr3ldxdixak8lzi952hy90va-p489565498-full/1911518e39f?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Dolomiten (Alta Via 1)",
+    "land": "Italien",
+    "beschreibung": "Spektakuläre Felslandschaft. Hütte-zu-Hütte oder Biwak. Gut markierte Wege.",
+    "tourcharakter": "alpin, Hütten, Fels",
+    "tags": [
+      "mittel",
+      "markiert",
+      "fels",
+      "wasserzugang-begrenzt",
+      "wildcamping-grauzone",
+      "alpin",
+      "hütten",
+      "hütten-vorhanden"
+    ],
+    "beste_monate": [
+      7,
+      8,
+      9
+    ],
+    "akzeptable_monate": [
+      6,
+      10
+    ],
+    "anreise_hub": "Innsbruck / Bozen",
+    "schwierigkeit": "mittel-schwer",
+    "image_url": "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Alta Via 1",
+        "distanz_km": 120,
+        "dauer_tage": 8,
+        "hoehenmeter_auf": 6800,
+        "hoehenmeter_ab": 7400,
+        "hoechster_punkt_m": 2752,
+        "beschreibung": "Klassische Dolomiten-Durchquerung von Pragser Wildsee nach Belluno. Tägliche Hüttenübernachtung oder Biwak.",
+        "etappen": [
+          "Pragser Wildsee → Seekofelhütte",
+          "→ Lavarellahütte",
+          "→ Fanes-Hütte",
+          "→ Scotoni-Hütte",
+          "→ Nuvolau-Hütte",
+          "→ Citta di Fiume",
+          "→ Tissi-Hütte",
+          "→ Belluno"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      },
+      {
+        "name": "Drei-Zinnen-Umrundung",
+        "distanz_km": 14,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 400,
+        "hoehenmeter_ab": 400,
+        "hoechster_punkt_m": 2454,
+        "beschreibung": "Klassische Rundwanderung um die ikonischen Drei Zinnen.",
+        "etappen": [
+          "Auronzohuette - Lavaredo-Huette - Drei-Zinnen-Huette - zurueck"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      },
+      {
+        "name": "Pragser Wildsee Rundwanderung",
+        "distanz_km": 12,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 350,
+        "hoehenmeter_ab": 350,
+        "hoechster_punkt_m": 1900,
+        "beschreibung": "Umrundung des türkisen Pragser Wildsees mit Aufstieg zur Seekofelhütte. Instagram-Hotspot, aber landschaftlich grandios.",
+        "etappen": [
+          "Pragser Wildsee → Seeumrundung → Seekofelhütte → zurück"
+        ],
+        "schwierigkeit": "leicht"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/11/112u9aljysgxq1mfow0bhx6u8748ijds90-p260885225-full/181e2d29cab?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/rn/rnz5cppytjwt1e1ny4jdn9e8s5efv5llv-p586921111-full/19722890855?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/rn/rnz5cppytjwt1e1ny4jdn9e8s5efv5llv-p586921111-full/19722890855?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "GR20 (Korsika)",
+    "land": "Frankreich",
+    "beschreibung": "Einer der anspruchsvollsten Fernwanderwege Europas. Felsig, ausgesetzt, grandiose Landschaft.",
+    "tourcharakter": "alpin, felsig, anspruchsvoll",
+    "tags": [
+      "fern",
+      "fels",
+      "autark",
+      "insel",
+      "wildcamping-grauzone",
+      "alpin",
+      "wasserzugang-begrenzt",
+      "anspruchsvoll"
+    ],
+    "beste_monate": [
+      6,
+      7,
+      9
+    ],
+    "akzeptable_monate": [
+      5,
+      10
+    ],
+    "anreise_hub": "Bastia / Ajaccio",
+    "schwierigkeit": "schwer",
+    "image_url": "https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "GR20 Nord (Calenzana–Vizzavona)",
+        "distanz_km": 90,
+        "dauer_tage": 8,
+        "hoehenmeter_auf": 7200,
+        "hoehenmeter_ab": 6100,
+        "hoechster_punkt_m": 2225,
+        "beschreibung": "Der anspruchsvolle Nordteil mit Kraxelpassagen, steilen Graten und dem berüchtigten Cirque de la Solitude.",
+        "etappen": [
+          "Calenzana → Ortu di u Piobbu",
+          "→ Carrozzu",
+          "→ Ascu Stagnu",
+          "→ Tighjettu",
+          "→ Ciottulu di i Mori",
+          "→ Manganu",
+          "→ Petra Piana",
+          "→ Vizzavona"
+        ],
+        "schwierigkeit": "schwer"
+      },
+      {
+        "name": "GR20 Sued (Vizzavona-Conca)",
+        "distanz_km": 85,
+        "dauer_tage": 7,
+        "hoehenmeter_auf": 4800,
+        "hoehenmeter_ab": 5900,
+        "hoechster_punkt_m": 2134,
+        "beschreibung": "Der gemaessigtere Suedteil. Weniger Kraxelei, landschaftlich grandios.",
+        "etappen": [
+          "Vizzavona - Capannelle",
+          "- Prati",
+          "- Usciolu",
+          "- Matalza",
+          "- Asinau",
+          "- Paliri",
+          "- Conca"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/13/13h33ymcyc3jm1rmgpcwpk6mi65011ttst-p463231579-full/18fd4b19260?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1f/1ft19ysljrr9515rjisexpb7n43ik7j8x8-p101843533-full/174bb709c15?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/bb/bbk6hagnwzyd0ga29s10q5s47ws1z7m-p255751937-full/1819466c9c1?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Pyrenäen (HRP)",
+    "land": "Frankreich / Spanien",
+    "beschreibung": "Haute Randonnée Pyrénéenne — anspruchsvoller Höhenweg entlang der Grenze. Weniger besucht als die Alpen.",
+    "tourcharakter": "alpin, Grenzgebiet, abgelegen",
+    "tags": [
+      "fern",
+      "abgelegen",
+      "autark",
+      "grenzgebiet",
+      "wildcamping-grauzone",
+      "alpin",
+      "wasserzugang-gut",
+      "anspruchsvoll"
+    ],
+    "beste_monate": [
+      7,
+      8,
+      9
+    ],
+    "akzeptable_monate": [
+      6,
+      10
+    ],
+    "anreise_hub": "Toulouse / Pau",
+    "schwierigkeit": "schwer",
+    "image_url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "HRP Abschnitt: Gavarnie–Bagnères-de-Luchon",
+        "distanz_km": 95,
+        "dauer_tage": 7,
+        "hoehenmeter_auf": 5500,
+        "hoehenmeter_ab": 5500,
+        "hoechster_punkt_m": 2800,
+        "beschreibung": "Der zentrale Abschnitt der HRP durch die Haute-Garonne. Pässe über 2500m, Bergseen, Hirtenpfade.",
+        "etappen": [
+          "Gavarnie → Refuge des Espuguettes",
+          "→ Refuge de Barroude",
+          "→ Hospice de Rioumajou",
+          "→ Refuge du Portillon",
+          "→ Lac d'Oô",
+          "→ Refuge d'Espingo",
+          "→ Bagnères-de-Luchon"
+        ],
+        "schwierigkeit": "schwer"
+      },
+      {
+        "name": "Ordesa-Rundwanderung",
+        "distanz_km": 18,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 650,
+        "hoehenmeter_ab": 650,
+        "hoechster_punkt_m": 1800,
+        "beschreibung": "Durch den Ordesa-Canyon mit 1000m hohen Felswänden. Bartgeier, Wasserfälle.",
+        "etappen": [
+          "Pradera de Ordesa - Cola de Caballo - Faja de Pelay - zurueck"
+        ],
+        "schwierigkeit": "mittel"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1q/1qg1jt7x0bgnak54ng0rbyx74lv8enwi-p349956424-full/188a7477575?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/3q/3qf47khcollp1y1frnhj0346d4a5p57zv-p277032920-full/182b80a15cf?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/iz/izsimw4ekimj8yrigafdnoha4cgbo1pm-p297368730-full/183e1d3dac2?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Schottische Highlands (West Highland Way)",
+    "land": "Großbritannien",
+    "beschreibung": "Weite Moorlandschaften, Lochs und Berge. Wildcamping legal. Mild aber feucht.",
+    "tourcharakter": "Moorland, Fernwanderweg, feucht",
+    "tags": [
+      "fern",
+      "fernwanderweg",
+      "feucht",
+      "hütten-vorhanden",
+      "wildcamping",
+      "wasserzugang-gut",
+      "wildcamping-legal",
+      "moor"
+    ],
+    "beste_monate": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "akzeptable_monate": [
+      4,
+      10
+    ],
+    "anreise_hub": "Glasgow / Edinburgh",
+    "schwierigkeit": "leicht-mittel",
+    "image_url": "https://images.unsplash.com/photo-1506377585622-bedcbb027afc?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "West Highland Way",
+        "distanz_km": 154,
+        "dauer_tage": 7,
+        "hoehenmeter_auf": 3600,
+        "hoehenmeter_ab": 3400,
+        "hoechster_punkt_m": 550,
+        "beschreibung": "Schottlands berühmtester Fernwanderweg von Milngavie nach Fort William. Durch Glen Coe, am Loch Lomond entlang.",
+        "etappen": [
+          "Milngavie → Drymen (19km)",
+          "Drymen → Rowardennan (23km)",
+          "Rowardennan → Inverarnan (22km)",
+          "Inverarnan → Tyndrum (20km)",
+          "Tyndrum → Kingshouse (30km)",
+          "Kingshouse → Kinlochleven (15km)",
+          "Kinlochleven → Fort William (25km)"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      },
+      {
+        "name": "Cape Wrath Trail (Nord)",
+        "distanz_km": 65,
+        "dauer_tage": 5,
+        "hoehenmeter_auf": 2400,
+        "hoehenmeter_ab": 2400,
+        "hoechster_punkt_m": 600,
+        "beschreibung": "Einer der wildesten Trails Grossbritanniens. Kaum markiert, absolute Einsamkeit.",
+        "etappen": [
+          "Kinlochbervie - Sandwood Bay",
+          "- Cape Wrath",
+          "- Durness",
+          "- Tongue",
+          "- Bettyhill"
+        ],
+        "schwierigkeit": "schwer"
+      },
+      {
+        "name": "Ben Nevis (Normalweg)",
+        "distanz_km": 16,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 1350,
+        "hoehenmeter_ab": 1350,
+        "hoechster_punkt_m": 1345,
+        "beschreibung": "Höchster Berg Großbritanniens. Gut markierter Weg, aber oft neblig. Direkter Anschluss an das Ende des West Highland Way.",
+        "etappen": [
+          "Fort William → Ben Nevis Gipfel → zurück (16km, 7-8h)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/5g/5gpyv9fmr64f18a42tudvq4c05cgaqf1q-p564203488-full/196209a295d?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/6z/6z050pd4kp521q2e9aj3oybf5fpdr9wg-p603776552-full/197c6949ce2?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/on/onfsoty2qzxvtvmxqi6n32rj5ihh8p1w-p639569543-full/1992f55f6a7?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Picos de Europa",
+    "land": "Spanien",
+    "beschreibung": "Schroffe Kalkberge an der Nordküste Spaniens. Tiefe Schluchten, Gämsen, wenig besucht.",
+    "tourcharakter": "alpin, Kalk, abgelegen",
+    "tags": [
+      "fern",
+      "schlucht",
+      "abgelegen",
+      "wildcamping-grauzone",
+      "kalk",
+      "alpin",
+      "wasserzugang-begrenzt",
+      "hütten-vorhanden"
+    ],
+    "beste_monate": [
+      6,
+      7,
+      9
+    ],
+    "akzeptable_monate": [
+      5,
+      10
+    ],
+    "anreise_hub": "Santander / Oviedo",
+    "schwierigkeit": "mittel-schwer",
+    "image_url": "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Ruta del Cares + Macizo Central",
+        "distanz_km": 45,
+        "dauer_tage": 3,
+        "hoehenmeter_auf": 2800,
+        "hoehenmeter_ab": 2800,
+        "hoechster_punkt_m": 2200,
+        "beschreibung": "Kombination aus der berühmten Cares-Schlucht und einer Rundwanderung im Zentralmassiv. Dramatische Kalkfelsen.",
+        "etappen": [
+          "Posada de Valdeón → Caín (Cares-Schlucht, 12km)",
+          "Caín → Refugio de Urriellu (18km, +1500hm)",
+          "Urriellu → Sotres → Posada (15km)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      },
+      {
+        "name": "Fuente De Rundwanderung",
+        "distanz_km": 20,
+        "dauer_tage": 2,
+        "hoehenmeter_auf": 1200,
+        "hoehenmeter_ab": 1200,
+        "hoechster_punkt_m": 2400,
+        "beschreibung": "Mit der Seilbahn hoch, zu Fuss zurueck. Durch das Zentralmassiv.",
+        "etappen": [
+          "Fuente De (Seilbahn) - Refugio de Aliva (10km)",
+          "- Fuente De zu Fuss (10km)"
+        ],
+        "schwierigkeit": "mittel"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/ss/ss5dqx0pnvi0dcyv7o9xqwcz3s44pb8p-p149143949-full/17992f469eb?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1c/1cu2b5uhu4vsso3djeijpuc174z40vgxy-p452025937-full/18f5da9f8a3?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/28/288hdgy8ibb7jbbaxdg2e71a4cuj7dwf-p299973222-full/1841509fec8?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Albanische Alpen (Valbona-Theth)",
+    "land": "Albanien",
+    "beschreibung": "Unberührte Berglandschaft. Valbona-Pass verbindet zwei Täler. Günstig, wenig Tourismus.",
+    "tourcharakter": "alpin, ursprünglich, günstig",
+    "tags": [
+      "fern",
+      "abgelegen",
+      "autark",
+      "günstig",
+      "ursprünglich",
+      "alpin",
+      "wasserzugang-gut",
+      "wildcamping-legal"
+    ],
+    "beste_monate": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "akzeptable_monate": [
+      5,
+      10
+    ],
+    "anreise_hub": "Shkodër / Tirana",
+    "schwierigkeit": "mittel",
+    "image_url": "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Valbona–Theth Überquerung",
+        "distanz_km": 32,
+        "dauer_tage": 3,
+        "hoehenmeter_auf": 1500,
+        "hoehenmeter_ab": 1700,
+        "hoechster_punkt_m": 1815,
+        "beschreibung": "Die klassische Trekking-Route der albanischen Alpen. Über den Valbona-Pass zwischen zwei der schönsten Täler des Balkans.",
+        "etappen": [
+          "Shkodër → Koman-Fähre → Valbona (Transfer)",
+          "Valbona → Valbona-Pass → Theth (17km, +1000hm/-1200hm)",
+          "Theth → Blue Eye → Shkodër (Transfer + Wanderung)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Peaks of the Balkans (Albanien)",
+        "distanz_km": 55,
+        "dauer_tage": 4,
+        "hoehenmeter_auf": 3200,
+        "hoehenmeter_ab": 3200,
+        "hoechster_punkt_m": 2100,
+        "beschreibung": "Teil des grenzueberschreitenden Balkantrek. Wilde Prokletije-Berge.",
+        "etappen": [
+          "Theth - Valbona (17km)",
+          "Valbona - Cerem (16km)",
+          "Cerem - Doberdol (12km)",
+          "Doberdol - Theth (10km)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/17/17tpn3p3xab01jtr8cod3pe555iiysuc6-p639951522-full/19934b2a394?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/5b/5brwbktcnej1lc4f6z0ierwi5i1nty22-p633209258-full/198f6549d68?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/27/27tt3we2p4k4ju7j0igg6i5e4bwaworl-p292439656-full/18399ab9052?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Rila und Pirin",
+    "land": "Bulgarien",
+    "beschreibung": "Zwei Gebirge mit Gipfeln über 2900m. Bergseen, Hütten, wenig besucht. Sehr günstig.",
+    "tourcharakter": "alpin, Bergseen, Hütten",
+    "tags": [
+      "fern",
+      "günstig",
+      "bergseen",
+      "wildcamping-grauzone",
+      "alpin",
+      "hütten",
+      "wasserzugang-gut",
+      "hütten-vorhanden"
+    ],
+    "beste_monate": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "akzeptable_monate": [
+      5,
+      10
+    ],
+    "anreise_hub": "Sofia",
+    "schwierigkeit": "mittel",
+    "image_url": "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Rila-Seen-Rundwanderung + Musala",
+        "distanz_km": 55,
+        "dauer_tage": 4,
+        "hoehenmeter_auf": 3200,
+        "hoehenmeter_ab": 3200,
+        "hoechster_punkt_m": 2925,
+        "beschreibung": "Von den Sieben Rila-Seen zum höchsten Balkangipfel Musala (2925m). Hütte-zu-Hütte mit Bergsee-Panoramen.",
+        "etappen": [
+          "Rila-Kloster → Iwan-Wasow-Hütte (14km)",
+          "→ Sieben-Seen-Hütte (12km)",
+          "→ Musala-Hütte (15km)",
+          "→ Borowez (14km)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Pirin-Durchquerung",
+        "distanz_km": 48,
+        "dauer_tage": 3,
+        "hoehenmeter_auf": 2600,
+        "hoehenmeter_ab": 2600,
+        "hoechster_punkt_m": 2914,
+        "beschreibung": "Durch das Pirin-Gebirge zum Vihren (2914m). Marmorgipfel, Bergseen.",
+        "etappen": [
+          "Bansko - Vihren-Huette (16km)",
+          "- Javorov-Huette (18km)",
+          "- Bansko (14km)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1w/1wko794ya0cuq15w7gzvmckmo23z713oh0-p206462507-full/17d29a17d61?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/a6/a6qdoccxilb7gpks4qhbde9p4agfuqry-p280043479-full/182dec10316?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/i0/i01ehv14517jxiycmsl3vr8m4agfq6oa-p280042715-full/182debdc473?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Sächsische Schweiz",
+    "land": "Deutschland",
+    "beschreibung": "Elbsandsteingebirge mit bizarren Felsformationen. Malerweg, gut erreichbar, Boofen (legales Biwak).",
+    "tourcharakter": "Sandstein, Fels, Mittelgebirge",
+    "tags": [
+      "boofen",
+      "nah",
+      "fels",
+      "autark",
+      "mittelgebirge",
+      "wasserzugang-gut",
+      "wildcamping-legal"
+    ],
+    "beste_monate": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "akzeptable_monate": [
+      3,
+      7,
+      8,
+      11
+    ],
+    "anreise_hub": "Dresden",
+    "schwierigkeit": "leicht-mittel",
+    "image_url": "https://images.unsplash.com/photo-1527489377706-5bf97e608852?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Malerweg",
+        "distanz_km": 112,
+        "dauer_tage": 7,
+        "hoehenmeter_auf": 3600,
+        "hoehenmeter_ab": 3600,
+        "hoechster_punkt_m": 556,
+        "beschreibung": "Rundwanderweg durch die spektakulärsten Felsformationen des Elbsandsteingebirges. Basteibrücke, Schrammsteine, Biwakplätze (Boofen).",
+        "etappen": [
+          "Pirna → Stadt Wehlen (12km)",
+          "→ Hohnstein (14km)",
+          "→ Altendorf (18km)",
+          "→ Neumannmühle (16km)",
+          "→ Schmilka (18km)",
+          "→ Gohrisch (16km)",
+          "→ Pirna (18km)"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      },
+      {
+        "name": "Schrammstein-Gratweg",
+        "distanz_km": 16,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 650,
+        "hoehenmeter_ab": 650,
+        "hoechster_punkt_m": 417,
+        "beschreibung": "Spektakulaerer Gratweg mit Leitern und Stiegen. Panoramablicke.",
+        "etappen": [
+          "Bad Schandau - Schrammsteinaussicht - Gratweg - Affensteine - zurueck"
+        ],
+        "schwierigkeit": "mittel"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/y1/y1ogo9ciz7hci2www2mhbu4c5eyahftg-p593655049-full/19764f16d74?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/18/186pbirwcv39o901bmxn1ph95in9ufme-p641325826-full/19944384082?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1r/1rwr3amqq6x331mfnzu5kwn49746p0snep-p243489972-full/180f6b29ab4?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Teneriffa (Teno / Anaga)",
+    "land": "Spanien (Kanaren)",
+    "beschreibung": "Subtropische Lorbeerwälder, Vulkanlandschaften, Schluchten. Ganzjahres-Wandern.",
+    "tourcharakter": "subtropisch, Vulkan, Küste",
+    "tags": [
+      "fern",
+      "ganzjahr",
+      "subtropisch",
+      "autark",
+      "insel",
+      "vulkan",
+      "wildcamping-grauzone",
+      "wasserzugang-begrenzt"
+    ],
+    "beste_monate": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
+    ],
+    "akzeptable_monate": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "anreise_hub": "Teneriffa Süd (Flug)",
+    "schwierigkeit": "leicht-mittel",
+    "image_url": "https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Anaga-Rundwanderung",
+        "distanz_km": 38,
+        "dauer_tage": 3,
+        "hoehenmeter_auf": 2200,
+        "hoehenmeter_ab": 2200,
+        "hoechster_punkt_m": 1024,
+        "beschreibung": "Durch die uralten Lorbeerwälder des Anaga-Gebirges. Nebelverhangene Grate, abgelegene Dörfer, schwarze Vulkanstrände.",
+        "etappen": [
+          "Cruz del Carmen → Chinamada (13km)",
+          "Chinamada → Afur → Taganana (14km)",
+          "Taganana → Benijo → Chamorga (11km)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Teide-Ueberschreitung",
+        "distanz_km": 18,
+        "dauer_tage": 2,
+        "hoehenmeter_auf": 1400,
+        "hoehenmeter_ab": 1400,
+        "hoechster_punkt_m": 3718,
+        "beschreibung": "Hoechster Berg Spaniens. Vulkanlandschaft, Genehmigung noetig.",
+        "etappen": [
+          "Montana Blanca - Altavista-Huette (8km)",
+          "Altavista - Gipfel - Abstieg (10km)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/12/12ku2el65sjq08izn3fxrzhnh5ezpezrc-p594138407-full/1976a0ac247?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/38/38gkxmj9707c1dssoze81bhsx46p90x3t-p243559013-full/180f7858574?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1w/1wwih63j59fnbwvtrm0tukbci56xjij3y-p532937974-full/1935445b91f?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Harz (Hexenstieg)",
+    "land": "Deutschland",
+    "beschreibung": "Mittelgebirgs-Fernwanderweg quer durch den Harz. Wälder, Brocken, Talsperren. Gut per Bahn erreichbar.",
+    "tourcharakter": "Mittelgebirge, Wald, Fernwanderweg",
+    "tags": [
+      "nah",
+      "fernwanderweg",
+      "wald",
+      "mittelgebirge",
+      "wildcamping-grauzone",
+      "wasserzugang-gut",
+      "hütten-vorhanden"
+    ],
+    "beste_monate": [
+      5,
+      6,
+      9,
+      10
+    ],
+    "akzeptable_monate": [
+      4,
+      7,
+      8,
+      11
+    ],
+    "anreise_hub": "Goslar / Wernigerode",
+    "schwierigkeit": "leicht",
+    "image_url": "https://images.unsplash.com/photo-1511497584788-876760111969?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Harzer Hexenstieg",
+        "distanz_km": 97,
+        "dauer_tage": 5,
+        "hoehenmeter_auf": 2800,
+        "hoehenmeter_ab": 2700,
+        "hoechster_punkt_m": 1141,
+        "beschreibung": "Quer durch den Harz von Osterode nach Thale. Über den Brocken (1141m), durch Buchenwälder und entlang der Bode-Schlucht.",
+        "etappen": [
+          "Osterode → Buntenbock (14km)",
+          "Buntenbock → Torfhaus (22km)",
+          "Torfhaus → Brocken → Drei Annen Hohne (22km)",
+          "→ Rübeland (18km)",
+          "Rübeland → Thale (21km)"
+        ],
+        "schwierigkeit": "leicht"
+      },
+      {
+        "name": "Bodetal-Rundwanderung",
+        "distanz_km": 22,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 700,
+        "hoehenmeter_ab": 700,
+        "hoechster_punkt_m": 403,
+        "beschreibung": "Durch die wilde Bode-Schlucht. Rosstrappe und Hexentanzplatz.",
+        "etappen": [
+          "Thale - Bodetal - Rosstrappe - Hexentanzplatz - Thale"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/tu/tukuvpubu0uc1hs2meat3uj5a4wap5m85-p430613031-full/18df07af1ae?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1u/1uzyuus9jhfvq5aamt1thg2in3ea1hors-p73641506-full/1728fcf1177?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/jk/jk7rrf52pvz1bz7th4m3xe5346gc5kly-p241433191-full/180d765f4b2?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Triglav-Nationalpark",
+    "land": "Slowenien",
+    "beschreibung": "Julische Alpen. Triglav-Besteigung, Soča-Tal, türkise Flüsse. Kompakt und gut erschlossen.",
+    "tourcharakter": "alpin, Flüsse, kompakt",
+    "tags": [
+      "mittel",
+      "kompakt",
+      "flüsse",
+      "wildcamping-grauzone",
+      "alpin",
+      "hütten",
+      "wasserzugang-gut",
+      "hütten-vorhanden"
+    ],
+    "beste_monate": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "akzeptable_monate": [
+      5,
+      10
+    ],
+    "anreise_hub": "Ljubljana / Villach",
+    "schwierigkeit": "mittel-schwer",
+    "image_url": "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=800&h=400&fit=crop",
+    "trails": [
+      {
+        "name": "Triglav-Rundtour via Soča-Tal",
+        "distanz_km": 65,
+        "dauer_tage": 4,
+        "hoehenmeter_auf": 4200,
+        "hoehenmeter_ab": 4200,
+        "hoechster_punkt_m": 2864,
+        "beschreibung": "Rundtour mit Triglav-Besteigung. Durch das türkise Soča-Tal, über die Sieben-Seen-Hütte zum Gipfel.",
+        "etappen": [
+          "Trenta → Zasavska Koča (15km, +1200hm)",
+          "→ Prehodavci → Triglavski dom (16km)",
+          "Triglav-Gipfel (2864m) → Aljažev dom (18km)",
+          "→ Trenta (16km, Abstieg)"
+        ],
+        "schwierigkeit": "schwer"
+      },
+      {
+        "name": "Soca-Trail",
+        "distanz_km": 25,
+        "dauer_tage": 2,
+        "hoehenmeter_auf": 800,
+        "hoehenmeter_ab": 800,
+        "hoechster_punkt_m": 900,
+        "beschreibung": "Entlang der smaragdgruenen Soca. Einer der schoensten Flusswanderwege Europas.",
+        "etappen": [
+          "Bovec - Grosse Soca-Schlucht - Kobarid (25km)"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      },
+      {
+        "name": "Alpe-Adria-Trail Etappe Kranjska Gora",
+        "distanz_km": 24,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 800,
+        "hoehenmeter_ab": 800,
+        "hoechster_punkt_m": 1600,
+        "beschreibung": "Abschnitt des Fernwanderwegs von den Alpen ans Meer. Durch das Planica-Tal mit Blick auf den Triglav.",
+        "etappen": [
+          "Kranjska Gora → Vršič-Pass → Trenta (24km)"
+        ],
+        "schwierigkeit": "mittel"
+      }
+    ],
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1x/1xlk4yl6cm4se1u9je0njf2m1b3ig3paeh-p101121940-full/174aca3d6b3?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/vy/vy08iawz8n5g6mh9uwdxdqcs4mnax443-p359689053-full/1890c71ca1f?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1o/1o7gho8bpr8te7too6wtyfajx5ossthbt-p679830709-full/19c629e1a47?width=800&height=400&crop=true"
+    ]
+  },
+  {
+    "name": "Jotunheimen",
+    "land": "Norwegen",
+    "beschreibung": "Höchstes Gebirge Skandinaviens mit über 250 Gipfeln über 2000m. Besseggen-Grat, Gletscher, DNT-Hütten.",
+    "tourcharakter": "alpin, Hochgebirge, Hütten",
+    "tags": [
+      "alpin",
+      "abgelegen",
+      "hütten-vorhanden",
+      "fern",
+      "wildcamping-legal",
+      "wasserzugang-gut"
+    ],
+    "beste_monate": [
+      7,
+      8
+    ],
+    "akzeptable_monate": [
+      6,
+      9
+    ],
+    "anreise_hub": "Oslo / Bergen",
+    "schwierigkeit": "mittel-schwer",
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/13/13yrqoltea39qhind9fbd0nrp5p0zqmb4-p680697562-full/19c80249a83?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1v/1vruenc9fmmtk1o9alarx29uwv546p3dhc-p508939251-full/191f0074957?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1i/1istdamqgfddon3pna68n655m48r8y4bj-p263158741-full/1820236ef75?width=800&height=400&crop=true"
+    ],
+    "trails": [
+      {
+        "name": "Besseggen-Grat",
+        "distanz_km": 18,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 1100,
+        "hoehenmeter_ab": 1100,
+        "hoechster_punkt_m": 1743,
+        "beschreibung": "Norwegens berühmtester Tagestrail. Schmaler Grat zwischen dem türkisen Gjende-See und dem tiefblauen Bessvatnet.",
+        "etappen": [
+          "Memurubu (Boot) → Besseggen → Gjendesheim (18km, 6-8h)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      },
+      {
+        "name": "Jotunheimen-Hüttentour",
+        "distanz_km": 65,
+        "dauer_tage": 5,
+        "hoehenmeter_auf": 3500,
+        "hoehenmeter_ab": 3500,
+        "hoechster_punkt_m": 2100,
+        "beschreibung": "Rundtour durch das Herz des Jotunheimen über DNT-Hütten. Vorbei an Galdhøpiggen (2469m) und Glittertind.",
+        "etappen": [
+          "Gjendesheim → Memurubu (14km)",
+          "→ Glitterheim (15km)",
+          "→ Spiterstulen (12km)",
+          "→ Leirvassbu (12km)",
+          "→ Gjendesheim (12km)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      },
+      {
+        "name": "Galdhøpiggen-Besteigung",
+        "distanz_km": 10,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 1400,
+        "hoehenmeter_ab": 1400,
+        "hoechster_punkt_m": 2469,
+        "beschreibung": "Höchster Berg Nordeuropas. Gut markierter Weg ab Spiterstulen, keine Gletscherausrüstung nötig auf der Südroute.",
+        "etappen": [
+          "Spiterstulen → Galdhøpiggen → zurück (10km, 6h)"
+        ],
+        "schwierigkeit": "schwer"
+      }
+    ]
+  },
+  {
+    "name": "Färöer-Inseln",
+    "land": "Dänemark",
+    "beschreibung": "18 sturmumtoste Inseln im Nordatlantik. Dramatische Klippen, grüne Hänge, kaum Bäume. Einzigartig und abgelegen.",
+    "tourcharakter": "Küste, Klippen, abgelegen, windig",
+    "tags": [
+      "insel",
+      "abgelegen",
+      "küste",
+      "fern",
+      "wildcamping-grauzone",
+      "autark",
+      "wasserzugang-gut"
+    ],
+    "beste_monate": [
+      6,
+      7,
+      8
+    ],
+    "akzeptable_monate": [
+      5,
+      9
+    ],
+    "anreise_hub": "Kopenhagen (Flug)",
+    "schwierigkeit": "mittel",
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1g/1g67x0tf4sl091qhybe1ccfyid5eredhch-p590838746-full/1974c1aa422?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1g/1g67x0tf4sl091qhybe1ccfyid5eredhch-p590838746-full/1974c1aa422?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/gi/gic2cj7vgqmw11eftl6ivs8lg5ivp1mew-p644108874-full/1996292ed77?width=800&height=400&crop=true"
+    ],
+    "trails": [
+      {
+        "name": "Trælanípa (Sklavenfelsen)",
+        "distanz_km": 7,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 340,
+        "hoehenmeter_ab": 340,
+        "hoechster_punkt_m": 340,
+        "beschreibung": "Ikonische Wanderung zum Klippenrand über dem Sørvágsvatn-See. Der See scheint über dem Meer zu schweben.",
+        "etappen": [
+          "Parkplatz → Trælanípa Klippenrand → zurück (7km, 3h)"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      },
+      {
+        "name": "Vágar-Insel Durchquerung",
+        "distanz_km": 28,
+        "dauer_tage": 2,
+        "hoehenmeter_auf": 1200,
+        "hoehenmeter_ab": 1200,
+        "hoechster_punkt_m": 722,
+        "beschreibung": "Quer über Vágar: von Gásadalur (berühmter Wasserfall) über den Höhenweg nach Bøsdalafossur.",
+        "etappen": [
+          "Gásadalur → Bøsdalafossur → Trælanípa (14km)",
+          "→ Sandavágur → Miðvágur (14km)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Kallur Leuchtturm (Kalsoy)",
+        "distanz_km": 4,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 200,
+        "hoehenmeter_ab": 200,
+        "hoechster_punkt_m": 350,
+        "beschreibung": "Kurze Wanderung zum Leuchtturm an der Nordspitze von Kalsoy. Dramatische Klippen, Papageitaucher im Sommer.",
+        "etappen": [
+          "Trøllanes → Kallur Leuchtturm → zurück (4km, 2h)"
+        ],
+        "schwierigkeit": "leicht"
+      }
+    ]
+  },
+  {
+    "name": "Kerry Way",
+    "land": "Irland",
+    "beschreibung": "Irlands längster Fernwanderweg um die Iveragh-Halbinsel. Grüne Hügel, Küstenpfade, Pubs, Schafe. Mild und feucht.",
+    "tourcharakter": "Küste, grün, mild, feucht",
+    "tags": [
+      "fernwanderweg",
+      "küste",
+      "wildcamping-legal",
+      "fern",
+      "hütten-vorhanden",
+      "wasserzugang-gut",
+      "feucht"
+    ],
+    "beste_monate": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "akzeptable_monate": [
+      4,
+      10
+    ],
+    "anreise_hub": "Dublin / Cork (Flug+Bus)",
+    "schwierigkeit": "leicht-mittel",
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1d/1dhl0ah74r29e14a6gezzdpqu12kfbsb4j27021263-full/0?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/aw/awg8k6k9yorqciehb5f6s9b65fnu8ivv-p603360160-full/197c105aca0?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/z1/z136y2d5ice8163vsfxinyspd4pe46fc7-p391979769-full/18a709270dc?width=800&height=400&crop=true"
+    ],
+    "trails": [
+      {
+        "name": "Kerry Way (Gesamtstrecke)",
+        "distanz_km": 215,
+        "dauer_tage": 9,
+        "hoehenmeter_auf": 5500,
+        "hoehenmeter_ab": 5500,
+        "hoechster_punkt_m": 690,
+        "beschreibung": "Komplettrunde um die Iveragh-Halbinsel. Küstenklippen, Bergpässe, Strände, Pubs in jedem Dorf.",
+        "etappen": [
+          "Killarney → Black Valley (22km)",
+          "→ Glenbeigh (24km)",
+          "→ Cahersiveen (25km)",
+          "→ Waterville (22km)",
+          "→ Caherdaniel (20km)",
+          "→ Sneem (24km)",
+          "→ Kenmare (26km)",
+          "→ Killarney (26km)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Carrauntoohil",
+        "distanz_km": 12,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 1000,
+        "hoehenmeter_ab": 1000,
+        "hoechster_punkt_m": 1038,
+        "beschreibung": "Höchster Berg Irlands. Devils Ladder Route — steil, felsig, oft neblig. Alternativ: Caher Ridge.",
+        "etappen": [
+          "Cronin's Yard → Devils Ladder → Gipfel → zurück (12km, 5-6h)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      }
+    ]
+  },
+  {
+    "name": "Karpaten (Făgăraș)",
+    "land": "Rumänien",
+    "beschreibung": "Wildeste Gebirgsregion der Karpaten. Gipfel über 2500m, Bären, Wölfe, kaum Infrastruktur. Europas letzte Urwälder.",
+    "tourcharakter": "Wildnis, alpin, Urwald, Bären",
+    "tags": [
+      "wildnis",
+      "alpin",
+      "abgelegen",
+      "günstig",
+      "fern",
+      "wildcamping-legal",
+      "autark",
+      "wasserzugang-gut"
+    ],
+    "beste_monate": [
+      7,
+      8,
+      9
+    ],
+    "akzeptable_monate": [
+      6,
+      10
+    ],
+    "anreise_hub": "Bukarest / Sibiu",
+    "schwierigkeit": "schwer",
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1k/1kdamt7iblbpjrir4rp53u1po4ngzevo5-p371076928-full/189776a1b7e?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1p/1pku4fk704njo69ahvh2oo7ti532vpveh-p496532254-full/19160877377?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1k/1kdamt7iblbpjrir4rp53u1po4ngzevo5-p371076928-full/189776a1b7e?width=800&height=400&crop=true"
+    ],
+    "trails": [
+      {
+        "name": "Făgăraș-Gratüberschreitung",
+        "distanz_km": 70,
+        "dauer_tage": 5,
+        "hoehenmeter_auf": 5000,
+        "hoehenmeter_ab": 5000,
+        "hoechster_punkt_m": 2544,
+        "beschreibung": "Über den Hauptkamm der Karpaten mit Moldoveanu (2544m), höchster Gipfel Rumäniens. Exponiert, wenig Hütten.",
+        "etappen": [
+          "Bâlea Lac → Podragu (14km)",
+          "→ Moldoveanu (16km)",
+          "→ Turnuri (12km)",
+          "→ Suru (14km)",
+          "→ Bâlea Cascadă (14km)"
+        ],
+        "schwierigkeit": "schwer"
+      },
+      {
+        "name": "Piatra Craiului Kammtour",
+        "distanz_km": 25,
+        "dauer_tage": 2,
+        "hoehenmeter_auf": 1500,
+        "hoehenmeter_ab": 1500,
+        "hoechster_punkt_m": 2238,
+        "beschreibung": "Schmaler Kalksteinkamm nahe Brașov. Spektakuläre Felsformationen, Gämsen, leichter erreichbar als Făgăraș.",
+        "etappen": [
+          "Plaiul Foii → Grind → Vârful La Om (2238m) → Curmătura (25km)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      },
+      {
+        "name": "Transfăgărășan-Wanderung",
+        "distanz_km": 15,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 600,
+        "hoehenmeter_ab": 600,
+        "hoechster_punkt_m": 2100,
+        "beschreibung": "Vom Bâlea-See zu den Gletscherseen. Kurze alpine Rundtour direkt an der berühmten Passstraße.",
+        "etappen": [
+          "Bâlea Lac → Capra-See → Bâlea Wasserfall → zurück (15km)"
+        ],
+        "schwierigkeit": "mittel"
+      }
+    ]
+  },
+  {
+    "name": "Laugavegur (Island)",
+    "land": "Island",
+    "beschreibung": "Durch bunte Rhyolithberge, schwarze Obsidianwüsten, dampfende Quellen und Gletscherflüsse. Außerirdische Landschaft.",
+    "tourcharakter": "Vulkan, Hochland, surreal",
+    "tags": [
+      "vulkan",
+      "abgelegen",
+      "insel",
+      "fern",
+      "wildcamping-grauzone",
+      "autark",
+      "wasserzugang-gut"
+    ],
+    "beste_monate": [
+      7,
+      8
+    ],
+    "akzeptable_monate": [
+      6,
+      9
+    ],
+    "anreise_hub": "Reykjavík (Flug+Hochlandbus)",
+    "schwierigkeit": "mittel",
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/14/14n2y2uwl283e1oggexrpfadbf49fs1d8f-p269836720-full/1825a9f9253?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/10/101yj92mww13kgqx1cqrayz2l2ymwgbtc-p35675673-full/16aa23748ab?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/x1/x1e07j5vrgjfp3g4yvlm9xw94b56rfdl-p286977522-full/18337f201be?width=800&height=400&crop=true"
+    ],
+    "trails": [
+      {
+        "name": "Laugavegur Trail",
+        "distanz_km": 55,
+        "dauer_tage": 4,
+        "hoehenmeter_auf": 1600,
+        "hoehenmeter_ab": 2100,
+        "hoechster_punkt_m": 1060,
+        "beschreibung": "Islands berühmtester Trek. Von Landmannalaugar nach Þórsmörk durch Regenbogenberge, Obsidianfelder und Gletschertäler.",
+        "etappen": [
+          "Landmannalaugar → Hrafntinnusker (12km)",
+          "→ Álftavatn (12km)",
+          "→ Emstrur (15km)",
+          "→ Þórsmörk (16km)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Fimmvörðuháls-Pass",
+        "distanz_km": 25,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 1000,
+        "hoehenmeter_ab": 1100,
+        "hoechster_punkt_m": 1116,
+        "beschreibung": "Verlängerung des Laugavegur: Über den Pass zwischen zwei Gletschern. Vorbei an neuen Lava-Kratern von 2010.",
+        "etappen": [
+          "Þórsmörk → Fimmvörðuháls-Pass → Skógafoss (25km, 8-10h)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      }
+    ]
+  },
+  {
+    "name": "Durmitor-Nationalpark",
+    "land": "Montenegro",
+    "beschreibung": "Schroffe Kalkberge über der tiefsten Schlucht Europas (Tara). Gletscherseen, Urwald, günstig und wenig besucht.",
+    "tourcharakter": "alpin, Schlucht, günstig",
+    "tags": [
+      "alpin",
+      "abgelegen",
+      "günstig",
+      "fern",
+      "wildcamping-legal",
+      "hütten-vorhanden",
+      "wasserzugang-gut"
+    ],
+    "beste_monate": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "akzeptable_monate": [
+      5,
+      10
+    ],
+    "anreise_hub": "Podgorica / Dubrovnik",
+    "schwierigkeit": "mittel",
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/nr/nr0iv7c0b6vkx2u6gxrv8cp84zkzuhet-p458526530-full/18f9ad487cb?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/nr/nr0iv7c0b6vkx2u6gxrv8cp84zkzuhet-p458526530-full/18f9ad487cb?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/nr/nr0iv7c0b6vkx2u6gxrv8cp84zkzuhet-p458526530-full/18f9ad487cb?width=800&height=400&crop=true"
+    ],
+    "trails": [
+      {
+        "name": "Durmitor-Rundtour",
+        "distanz_km": 45,
+        "dauer_tage": 3,
+        "hoehenmeter_auf": 2800,
+        "hoehenmeter_ab": 2800,
+        "hoechster_punkt_m": 2522,
+        "beschreibung": "Rundwanderung mit Bobotov Kuk (2522m), dem höchsten Gipfel. Über Gletscherseen und Hochplateaus.",
+        "etappen": [
+          "Žabljak → Zeleni Vir (15km)",
+          "→ Bobotov Kuk → Škrčka Jezera (16km)",
+          "→ Žabljak (14km)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      },
+      {
+        "name": "Tara-Schlucht Wanderung",
+        "distanz_km": 14,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 400,
+        "hoehenmeter_ab": 400,
+        "hoechster_punkt_m": 1200,
+        "beschreibung": "Am Rand der tiefsten Schlucht Europas (1300m). Über die berühmte Đurđevića Tara-Brücke.",
+        "etappen": [
+          "Đurđevića Brücke → Schlucht-Aussichtspunkte → zurück (14km)"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      }
+    ]
+  },
+  {
+    "name": "Kreta (Weiße Berge / E4)",
+    "land": "Griechenland",
+    "beschreibung": "Samaria-Schlucht, Weiße Berge über 2400m, einsame Südküste. Ideal für Frühling und Herbst wenn die Alpen noch/schon zu sind.",
+    "tourcharakter": "Schlucht, mediterran, Küste",
+    "tags": [
+      "schlucht",
+      "küste",
+      "ganzjahr",
+      "fern",
+      "wildcamping-grauzone",
+      "autark",
+      "wasserzugang-begrenzt"
+    ],
+    "beste_monate": [
+      4,
+      5,
+      10,
+      11
+    ],
+    "akzeptable_monate": [
+      3,
+      6,
+      9
+    ],
+    "anreise_hub": "Chania (Flug)",
+    "schwierigkeit": "mittel",
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/lo/loufkz6x2fdtqi8e977m23uy4yshdhf7-p448417616-full/18f34112b72?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/lo/loufkz6x2fdtqi8e977m23uy4yshdhf7-p448417616-full/18f34112b72?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1g/1gyv65czxrxfb11jfs9d93jlhn4jvazd7g-p328946594-full/187a40b54c2?width=800&height=400&crop=true"
+    ],
+    "trails": [
+      {
+        "name": "Samaria-Schlucht",
+        "distanz_km": 16,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 100,
+        "hoehenmeter_ab": 1250,
+        "hoechster_punkt_m": 1230,
+        "beschreibung": "Längste Schlucht Europas. Von Omalos steil hinab zur Südküste bei Agia Roumeli. Fähre zurück.",
+        "etappen": [
+          "Omalos (1230m) → Agia Roumeli (16km, nur bergab)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "E4 Südküsten-Abschnitt",
+        "distanz_km": 45,
+        "dauer_tage": 3,
+        "hoehenmeter_auf": 2200,
+        "hoehenmeter_ab": 2200,
+        "hoechster_punkt_m": 800,
+        "beschreibung": "Entlang der wilden Südküste Kretas. Von Agia Roumeli nach Sougia über einsame Strände und Schluchten.",
+        "etappen": [
+          "Agia Roumeli → Loutro (14km)",
+          "Loutro → Marmara Beach → Aradena-Schlucht (16km)",
+          "→ Sougia (15km)"
+        ],
+        "schwierigkeit": "mittel"
+      },
+      {
+        "name": "Pachnes-Besteigung (Weiße Berge)",
+        "distanz_km": 20,
+        "dauer_tage": 2,
+        "hoehenmeter_auf": 1500,
+        "hoehenmeter_ab": 1500,
+        "hoechster_punkt_m": 2453,
+        "beschreibung": "Zweithöchster Gipfel Kretas. Karge Mondlandschaft, Schneefelder bis Juni, absolute Einsamkeit.",
+        "etappen": [
+          "Kallergi-Hütte → Pachnes (2453m) → zurück (20km)"
+        ],
+        "schwierigkeit": "schwer"
+      }
+    ]
+  },
+  {
+    "name": "Cinque Terre (Ligurischer Höhenweg)",
+    "land": "Italien",
+    "beschreibung": "Bunte Küstendörfer über steilen Weinbergen. Mediterranes Flair, kurze Etappen, kulinarisch hervorragend.",
+    "tourcharakter": "Küste, mediterran, kulinarisch, leicht",
+    "tags": [
+      "küste",
+      "nah",
+      "wildcamping-grauzone",
+      "hütten-vorhanden",
+      "wasserzugang-begrenzt"
+    ],
+    "beste_monate": [
+      4,
+      5,
+      9,
+      10
+    ],
+    "akzeptable_monate": [
+      3,
+      6,
+      11
+    ],
+    "anreise_hub": "Genua / La Spezia",
+    "schwierigkeit": "leicht-mittel",
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/20/208lfnn17hjl1qh6n3kbmqkj45fa4jun-p233691431-full/18051d84491?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/20/208lfnn17hjl1qh6n3kbmqkj45fa4jun-p233691431-full/18051d84491?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/vt/vtltb9rswrv114nbsj1ill789479tn1qj-p249414904-full/18141aaaa76?width=800&height=400&crop=true"
+    ],
+    "trails": [
+      {
+        "name": "Sentiero Azzurro (Blauer Pfad)",
+        "distanz_km": 12,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 500,
+        "hoehenmeter_ab": 500,
+        "hoechster_punkt_m": 200,
+        "beschreibung": "Der Klassiker: alle fünf Dörfer verbinden. Teils Treppen, teils Küstenpfad. Zugverbindung als Rückweg.",
+        "etappen": [
+          "Riomaggiore → Manarola → Corniglia → Vernazza → Monterosso (12km, 5h)"
+        ],
+        "schwierigkeit": "leicht"
+      },
+      {
+        "name": "Ligurischer Höhenweg (Alta Via)",
+        "distanz_km": 40,
+        "dauer_tage": 3,
+        "hoehenmeter_auf": 2400,
+        "hoehenmeter_ab": 2400,
+        "hoechster_punkt_m": 815,
+        "beschreibung": "Oberhalb der Cinque Terre auf dem Gebirgskamm. Weniger besucht, Panoramablicke aufs Meer.",
+        "etappen": [
+          "Portovenere → Telegrafo (15km)",
+          "→ Cigoletta → Soviore (13km)",
+          "→ Levanto (12km)"
+        ],
+        "schwierigkeit": "mittel"
+      }
+    ]
+  },
+  {
+    "name": "Hohe Tatra",
+    "land": "Slowakei / Polen",
+    "beschreibung": "Kleinstes Hochgebirge der Welt. Auf engstem Raum 2500m-Gipfel, Bergseen, Gämsen. Gut per Bahn erreichbar.",
+    "tourcharakter": "alpin, kompakt, Bergseen, Hütten",
+    "tags": [
+      "alpin",
+      "kompakt",
+      "günstig",
+      "mittel",
+      "wildcamping-grauzone",
+      "hütten-vorhanden",
+      "wasserzugang-gut"
+    ],
+    "beste_monate": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "akzeptable_monate": [
+      5,
+      10
+    ],
+    "anreise_hub": "Krakau / Poprad",
+    "schwierigkeit": "mittel-schwer",
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/3e/3e4t63vospe0rhgtgrflg4z24ko1s7cj-p335784646-full/1880ba4260c?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/1z/1zh7quwuy6jw64meaqg22xhe50wjt0ck-p472372836-full/19046382bb6?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/3e/3e4t63vospe0rhgtgrflg4z24ko1s7cj-p335784646-full/1880ba4260c?width=800&height=400&crop=true"
+    ],
+    "trails": [
+      {
+        "name": "Tatra-Kammtour (Tatranská Magistrála)",
+        "distanz_km": 65,
+        "dauer_tage": 4,
+        "hoehenmeter_auf": 4200,
+        "hoehenmeter_ab": 4200,
+        "hoechster_punkt_m": 2350,
+        "beschreibung": "West-Ost-Durchquerung der Hohen Tatra auf dem Höhenweg. Bergseen, Ketten, Leitern, Hütten alle 4-5h.",
+        "etappen": [
+          "Podbanské → Chata pod Soliskom (16km)",
+          "→ Téryho chata (18km)",
+          "→ Zelené pleso (16km)",
+          "→ Lysá Poľana (15km)"
+        ],
+        "schwierigkeit": "mittel-schwer"
+      },
+      {
+        "name": "Rysy-Besteigung",
+        "distanz_km": 16,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 1500,
+        "hoehenmeter_ab": 1500,
+        "hoechster_punkt_m": 2499,
+        "beschreibung": "Höchster Gipfel Polens (2499m) an der slowakischen Grenze. Gut markiert, Ketten gesichert.",
+        "etappen": [
+          "Morskie Oko → Rysy → zurück (16km, 8-9h)"
+        ],
+        "schwierigkeit": "schwer"
+      },
+      {
+        "name": "Morskie Oko Rundwanderung",
+        "distanz_km": 18,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 600,
+        "hoehenmeter_ab": 600,
+        "hoechster_punkt_m": 1580,
+        "beschreibung": "Zum schönsten Bergsee der Tatra. Asphaltweg zum See, Rundweg über Czarny Staw (Schwarzer See).",
+        "etappen": [
+          "Palenica Białczańska → Morskie Oko → Czarny Staw → zurück (18km)"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      }
+    ]
+  },
+  {
+    "name": "Schwäbische Alb (Albsteig)",
+    "land": "Deutschland",
+    "beschreibung": "Sanfte Jurahöhen mit Traufkante, Höhlen, Wacholderheiden. Einer der besten Nahziel-Fernwanderwege Deutschlands.",
+    "tourcharakter": "Mittelgebirge, Jura, Traufkante",
+    "tags": [
+      "mittelgebirge",
+      "nah",
+      "fernwanderweg",
+      "wildcamping-grauzone",
+      "hütten-vorhanden",
+      "wasserzugang-begrenzt"
+    ],
+    "beste_monate": [
+      5,
+      6,
+      9,
+      10
+    ],
+    "akzeptable_monate": [
+      4,
+      7,
+      8,
+      11
+    ],
+    "anreise_hub": "Stuttgart / Tuttlingen",
+    "schwierigkeit": "leicht-mittel",
+    "images": [
+      "https://d2exd72xrrp1s7.cloudfront.net/www/2o/2ovde36we11kk9f3igvphjb63tyho8ri-p165292375-full/17a821f1c39?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/uh/uhpszmpzgin8qldc3qk8uspb3ybadvjd-p202136360-full/17cb73ae7b2?width=800&height=400&crop=true",
+      "https://d2exd72xrrp1s7.cloudfront.net/www/uh/uhpszmpzgin8qldc3qk8uspb3ybadvjd-p202136360-full/17cb73ae7b2?width=800&height=400&crop=true"
+    ],
+    "trails": [
+      {
+        "name": "Albsteig (HW1)",
+        "distanz_km": 118,
+        "dauer_tage": 6,
+        "hoehenmeter_auf": 3200,
+        "hoehenmeter_ab": 3200,
+        "hoechster_punkt_m": 985,
+        "beschreibung": "Entlang der Traufkante der Schwäbischen Alb. Aussichtsfelsen, Wacholderheiden, Höhlen, Burgruinen.",
+        "etappen": [
+          "Tuttlingen → Lemberg (20km)",
+          "→ Lochen (18km)",
+          "→ Tieringen (22km)",
+          "→ Onstmettingen (18km)",
+          "→ Neuffen (20km)",
+          "→ Donauwörth (20km)"
+        ],
+        "schwierigkeit": "leicht-mittel"
+      },
+      {
+        "name": "Traufgänge Premiumwege",
+        "distanz_km": 16,
+        "dauer_tage": 1,
+        "hoehenmeter_auf": 500,
+        "hoehenmeter_ab": 500,
+        "hoechster_punkt_m": 950,
+        "beschreibung": "Rundwanderung auf den zertifizierten Premiumwegen. Felsvorsprünge, Panoramablicke ins Tal, schmale Grate.",
+        "etappen": [
+          "Albstadt → Traufgang Zollernburg-Panorama → zurück (16km)"
+        ],
+        "schwierigkeit": "leicht"
+      }
+    ]
+  }
+]
