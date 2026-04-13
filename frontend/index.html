@@ -30,6 +30,11 @@
     /* Buttons */
     .btn{padding:.55rem 1.2rem;border-radius:6px;border:none;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-body);}
     .btn-primary{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(58,125,68,.25);}.btn-primary:hover{background:var(--accent-dim);transform:translateY(-1px);box-shadow:0 4px 12px rgba(58,125,68,.3);}.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+    .btn.loading{background:var(--accent-dim);cursor:wait;pointer-events:none;opacity:.85;position:relative;overflow:hidden;}
+    .btn.loading::after{content:'';position:absolute;left:-100%;top:0;bottom:0;width:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:btn-shimmer 1.2s infinite;}
+    @keyframes btn-shimmer{to{left:100%;}}
+    .btn-spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:btn-spin-anim .7s linear infinite;vertical-align:-2px;margin-right:.45rem;}
+    @keyframes btn-spin-anim{to{transform:rotate(360deg);}}
     .btn-sm{padding:.35rem .7rem;font-size:.76rem;}
     .btn-secondary{background:var(--surface);color:var(--text-muted);border:1px solid var(--border);}.btn-secondary:hover{border-color:var(--accent);color:var(--text);}
     .btn-keep{background:var(--accent-light);color:var(--green);border:1px solid #b5d4b9;}.btn-keep.active{background:#c8e6cc;border-color:var(--green);}
@@ -224,6 +229,31 @@
     .setup-status{font-size:.72rem;margin-top:.2rem;}
     .llm-badge{font-size:.65rem;padding:.1rem .35rem;border-radius:8px;margin-left:.3rem;}
     .llm-on{background:#e8f3ea;color:var(--green);}.llm-off{background:var(--surface2);color:var(--text-muted);}
+
+    /* Branch Badge (oben links) */
+    .branch-toggle{position:fixed;top:1rem;left:1.5rem;z-index:100;}
+    .branch-btn{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:.35rem .7rem;cursor:pointer;font-size:.75rem;font-weight:600;display:flex;align-items:center;gap:.4rem;box-shadow:var(--shadow);transition:all .2s;color:var(--text);font-family:var(--font-body);}
+    .branch-btn:hover{border-color:var(--accent);}
+    .branch-btn .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;}
+    .branch-btn .dot.agent-pipeline{background:#5b8db8;box-shadow:0 0 0 3px rgba(91,141,184,.2);}
+    .branch-btn .dot.parallel-planner{background:var(--accent);box-shadow:0 0 0 3px rgba(58,125,68,.2);}
+    .branch-btn .dot.unknown{background:var(--text-muted);}
+    .branch-btn .branch-name{font-family:'SFMono-Regular',Consolas,monospace;font-size:.72rem;}
+    .branch-btn .caret{color:var(--text-muted);font-size:.6rem;margin-left:.1rem;}
+    .branch-dropdown{display:none;position:absolute;top:40px;left:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;width:440px;max-width:calc(100vw - 3rem);box-shadow:0 8px 30px rgba(44,36,23,.15);}
+    .branch-dropdown.open{display:block;}
+    .branch-dropdown h4{font-family:var(--font-display);font-size:1rem;margin-bottom:.2rem;font-weight:400;}
+    .branch-dropdown .hint{font-size:.72rem;color:var(--text-muted);margin-bottom:.8rem;font-style:italic;}
+    .arch-card{border:1px solid var(--border);border-radius:8px;padding:.7rem .8rem;margin-bottom:.5rem;background:var(--surface2);}
+    .arch-card.active{border-color:var(--accent);background:var(--accent-light);}
+    .arch-card-head{display:flex;align-items:center;gap:.4rem;margin-bottom:.3rem;}
+    .arch-card-head .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+    .arch-card-head strong{font-size:.85rem;}
+    .arch-card-head .badge-active{margin-left:auto;font-size:.65rem;background:var(--accent);color:#fff;padding:.1rem .4rem;border-radius:10px;font-weight:700;}
+    .arch-card p{font-size:.76rem;color:var(--text);margin-bottom:.3rem;line-height:1.5;}
+    .arch-card ul{font-size:.73rem;color:var(--text-muted);margin-left:1rem;margin-bottom:.2rem;}
+    .arch-card ul li{margin-bottom:.15rem;}
+    .arch-card .metric{font-family:monospace;font-size:.7rem;color:var(--text-muted);}
   </style>
 </head>
 <body>
@@ -232,6 +262,61 @@
   <div class="emoji-row">🏔️ 🧭 ⛺ 🌅 🚂</div>
   <p class="subtitle">Dein KI-Planer für Trekking- und Biwaktouren in Europa</p>
 </header>
+<!-- Branch Badge (oben links) — zeigt aktuelle Planungsarchitektur -->
+<div class="branch-toggle">
+  <button class="branch-btn" onclick="toggleBranch()" title="Aktuelle Planungsarchitektur">
+    <span class="dot unknown" id="branch-dot"></span>
+    <span class="branch-name" id="branch-name">…</span>
+    <span class="caret">▾</span>
+  </button>
+  <div class="branch-dropdown" id="branch-dropdown">
+    <h4>Planungsarchitektur</h4>
+    <p class="hint">Welche Implementierung auf diesem Branch aktiv ist.</p>
+
+    <div class="arch-card" id="arch-agent-pipeline" data-arch="agent-pipeline">
+      <div class="arch-card-head">
+        <span class="dot agent-pipeline"></span>
+        <strong>Agent-Pipeline</strong>
+        <span class="metric">main</span>
+      </div>
+      <p>
+        Sequentielle Kette aus 8 spezialisierten Agents auf einem gemeinsamen
+        <code>AgentContext</code>. Jeder Agent implementiert <code>BaseAgent.run()</code>
+        und reicht den Context an den nächsten weiter.
+      </p>
+      <ul>
+        <li><strong>Ablauf:</strong> Intake → Preference → Region → Season → Transport → Booking → Ranking → Logging</li>
+        <li><strong>Parallelisierung:</strong> nur innerhalb einzelner Agents (z.B. 4 Transport-Provider parallel pro Region)</li>
+        <li><strong>Pro:</strong> klare Agenten-Grenzen, jeder Schritt ersetzbar, gut für LLM-basierte Orchestrierung</li>
+        <li><strong>Contra:</strong> Flaschenhals bei N Regionen × mehreren I/O-Calls; Zustand in einer großen Context-Klasse</li>
+        <li><strong>Typische Laufzeit:</strong> dominiert von Season + Transport pro Region sequentiell</li>
+      </ul>
+    </div>
+
+    <div class="arch-card" id="arch-parallel-planner" data-arch="parallel-planner">
+      <div class="arch-card-head">
+        <span class="dot parallel-planner"></span>
+        <strong>Parallel Planner</strong>
+        <span class="metric">refactor/parallel-planner</span>
+      </div>
+      <p>
+        Ein zentraler async Orchestrator mit pure functions für Scoring-Logik.
+        Unabhängige Teilaufgaben laufen via <code>asyncio.gather()</code> parallel —
+        Season + Transport über alle Regionen gleichzeitig.
+      </p>
+      <ul>
+        <li><strong>Struktur:</strong> <code>app/planner/</code> — intake, preferences, regions, season, transport, booking, ranking</li>
+        <li><strong>Parallelisierung:</strong> alle I/O-Aufgaben pro Region parallel; Season+Transport-Gruppen parallel</li>
+        <li><strong>Pro:</strong> messbar schneller bei vielen Regionen, pure functions einfach testbar, weniger Kopplung</li>
+        <li><strong>Contra:</strong> weniger austauschbare Bausteine, kein einheitliches Agent-Interface mehr</li>
+        <li><strong>Tests:</strong> fokussiert auf Unit-Tests für die pure functions (season/booking/ranking)</li>
+      </ul>
+    </div>
+
+    <p class="hint" style="margin-top:.6rem;">Wechsel via <code>git checkout &lt;branch&gt;</code> und Server-Neustart.</p>
+  </div>
+</div>
+
 <!-- Settings Dropdown (oben rechts) -->
 <div class="settings-toggle">
   <button class="settings-btn" onclick="toggleSettings()" title="Einstellungen">⚙</button>
@@ -382,7 +467,7 @@ async function sendInterview(){
 
       document.getElementById('iv-ready-box').innerHTML=`<div class="iv-ready">
         <p>✅ Genug Infos — bereit zum Suchen!</p>
-        <button class="btn btn-primary" onclick="startPipelineFromInterview()">🚀 Touren suchen</button>
+        <button class="btn btn-primary" id="btn-plan-iv" onclick="startPipelineFromInterview()">🚀 Touren suchen</button>
         ${extras}
       </div>`;
     }
@@ -391,8 +476,24 @@ async function sendInterview(){
   document.getElementById('iv-input').focus();
 }
 
+function setBtnLoading(btn, loading, loadingLabel='Suche läuft...'){
+  if(!btn)return;
+  if(loading){
+    btn.dataset.origLabel = btn.innerHTML;
+    btn.innerHTML = `<span class="btn-spin"></span>${loadingLabel}`;
+    btn.classList.add('loading');
+    btn.disabled = true;
+  }else{
+    if(btn.dataset.origLabel!==undefined){btn.innerHTML = btn.dataset.origLabel;}
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
 async function startPipelineFromInterview(){
   if(!S.ivSessionId)return;
+  const btn=document.getElementById('btn-plan-iv');
+  setBtnLoading(btn, true, 'Touren werden gesucht…');
   clearLog();addLog('IntakeAgent','running');
   const t0=performance.now();
   try{
@@ -403,6 +504,7 @@ async function startPipelineFromInterview(){
     updLog('IntakeAgent','done',null);
     handleResponse(data);
   }catch(e){updLog('IntakeAgent','error',null);addLog('Fehler: '+e.message,'error');}
+  finally{setBtnLoading(btn, false);}
 }
 
 function setExtraFilter(field, value){
@@ -425,10 +527,36 @@ function fillIvOption(text){
 function toggleSettings(){
   document.getElementById('settings-dropdown').classList.toggle('open');
 }
+function toggleBranch(){
+  document.getElementById('branch-dropdown').classList.toggle('open');
+}
 // Schließen bei Klick außerhalb
 document.addEventListener('click',e=>{
   if(!e.target.closest('.settings-toggle'))document.getElementById('settings-dropdown')?.classList.remove('open');
+  if(!e.target.closest('.branch-toggle'))document.getElementById('branch-dropdown')?.classList.remove('open');
 });
+
+async function checkBranchStatus(){
+  try{
+    const r=await fetch(`${API}/branch`);
+    const d=await r.json();
+    const dot=document.getElementById('branch-dot');
+    const name=document.getElementById('branch-name');
+    name.textContent=d.branch||'unknown';
+    dot.className='dot '+(d.architecture||'unknown');
+    // aktive Karte im Dropdown hervorheben
+    document.querySelectorAll('.arch-card').forEach(c=>{
+      c.classList.toggle('active', c.dataset.arch===d.architecture);
+      const head=c.querySelector('.arch-card-head');
+      let badge=head.querySelector('.badge-active');
+      if(c.dataset.arch===d.architecture){
+        if(!badge){badge=document.createElement('span');badge.className='badge-active';badge.textContent='AKTIV';head.appendChild(badge);}
+      }else if(badge){badge.remove();}
+    });
+  }catch(e){
+    document.getElementById('branch-name').textContent='offline';
+  }
+}
 
 async function checkLlmStatus(){
   try{
@@ -458,7 +586,7 @@ async function saveApiKey(){
 }
 
 // Init
-setTimeout(()=>{initInterview();checkLlmStatus();},100);
+setTimeout(()=>{initInterview();checkLlmStatus();checkBranchStatus();},100);
 
 function clearAll(){
   document.getElementById('freitext').value='';
@@ -561,7 +689,8 @@ function showStep(name){
 // ==================== SSE Streaming ====================
 async function submitPlan(){
   const text=document.getElementById('freitext').value.trim();if(!text)return;
-  const btn=document.getElementById('btn-plan');btn.disabled=true;
+  const btn=document.getElementById('btn-plan');
+  setBtnLoading(btn, true, 'Planung läuft…');
   document.getElementById('questions-box').innerHTML='';clearLog();
   const t0=performance.now();
   try{
@@ -571,7 +700,7 @@ async function submitPlan(){
     try{addLog('Fallback...','skipped');const r=await fetch(`${API}/plan`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({freitext:text})});
       document.getElementById('timing').textContent=`${((performance.now()-t0)/1000).toFixed(1)}s`;handleResponse(await r.json());
     }catch(e2){addLog('Fehler: '+e2.message,'error');}
-  }finally{btn.disabled=false;}
+  }finally{setBtnLoading(btn, false);}
 }
 
 async function processSSE(resp,t0){

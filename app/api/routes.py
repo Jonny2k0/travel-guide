@@ -94,6 +94,33 @@ async def health() -> dict:
     return {"status": "ok", "version": "0.3.0", "llm_available": is_llm_available()}
 
 
+@router.get("/branch")
+async def branch_info() -> dict:
+    """Aktueller Git-Branch + Architektur-Info für den Status-Badge im Frontend."""
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    head = repo_root / ".git" / "HEAD"
+
+    branch = "unknown"
+    if head.exists():
+        content = head.read_text(encoding="utf-8").strip()
+        if content.startswith("ref: refs/heads/"):
+            branch = content.removeprefix("ref: refs/heads/")
+        else:
+            branch = f"detached@{content[:8]}"
+
+    # Architektur-Zuordnung — Frontend rendert die Details
+    if branch == "main":
+        architecture = "agent-pipeline"
+    elif branch.startswith("refactor/parallel-planner"):
+        architecture = "parallel-planner"
+    else:
+        architecture = "unknown"
+
+    return {"branch": branch, "architecture": architecture}
+
+
 # ------------------------------------------------------------------
 # Settings
 # ------------------------------------------------------------------
