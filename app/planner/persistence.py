@@ -116,11 +116,20 @@ async def save_session(
     storage: StorageBackend | None,
     session_id: str,
     log: SessionLog,
+    extra: dict | None = None,
 ) -> None:
-    """Session als JSON + Markdown ins Storage schreiben."""
+    """Session als JSON + Markdown ins Storage schreiben.
+
+    ``extra`` wird in die JSON gemischt — z.B. ``raw_input`` für Re-Runs,
+    ``ranked_proposals`` (Top-Level) für Frontend-Lesezugriff, ``iteration``
+    für Verfeinerungs-Zählung.
+    """
     if not storage:
         return
-    await storage.write_json("sessions", session_id, log.model_dump(mode="json"))
+    data = log.model_dump(mode="json")
+    if extra:
+        data.update(extra)
+    await storage.write_json("sessions", session_id, data)
     await storage.write_markdown("sessions", session_id, render_session_markdown(log))
 
 

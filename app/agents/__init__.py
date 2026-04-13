@@ -1,33 +1,14 @@
-from app.agents.base import BaseAgent
-from app.agents.booking_validation import BookingValidationAgent
-from app.agents.intake import IntakeAgent
-from app.agents.logging_agent import LoggingAgent
-from app.agents.preference import PreferenceAgent
-from app.agents.ranking import RankingAgent
-from app.agents.region import RegionAgent
-from app.agents.season import SeasonAgent
-from app.agents.transport import TransportAgent
+"""Hilfsmodule mit externen Abhängigkeiten (LLM, Web-Search, Interview-Chat).
 
-__all__ = [
-    "BaseAgent",
-    "BookingValidationAgent",
-    "IntakeAgent",
-    "LoggingAgent",
-    "PreferenceAgent",
-    "RankingAgent",
-    "RegionAgent",
-    "SeasonAgent",
-    "TransportAgent",
-]
+Nach dem Refactor auf den parallelen Planner leben hier nur noch Utility-
+Module, keine ``BaseAgent``-Implementierungen mehr. Der Planner in
+``app.planner`` ruft sie direkt auf.
 
-# Pipeline-Reihenfolge laut 04_planning_and_ranking_logic.md
-PIPELINE_ORDER: list[type[BaseAgent]] = [
-    IntakeAgent,
-    PreferenceAgent,
-    RegionAgent,
-    SeasonAgent,
-    TransportAgent,
-    BookingValidationAgent,
-    RankingAgent,
-    LoggingAgent,
-]
+Verbliebene Module:
+  - ``intake_parser``  — Regex-Freitext-Parser
+  - ``intake_llm``     — LLM-basierter Freitext-Parser
+  - ``region_llm``     — LLM-Vorschläge für Regionen
+  - ``region_web_search`` — Web-Suche nach Hidden-Gems
+  - ``trail_search``   — Trail-Recherche per Web
+  - ``interview``      — Interview-Chat-State-Machine
+"""

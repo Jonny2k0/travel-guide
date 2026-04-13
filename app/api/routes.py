@@ -1,4 +1,9 @@
-"""API-Routen für den Reiseführer."""
+"""API-Routen für den Reiseführer.
+
+Nutzt den neuen Parallel-Planner (``app.planner.orchestrator.plan``) als
+einzigen Einstieg für Planungsläufe. Interview und Proposal-Chat bleiben
+als eigenständige Features erhalten.
+"""
 
 from __future__ import annotations
 
@@ -8,7 +13,7 @@ import json
 from fastapi import APIRouter, Depends, HTTPException
 from starlette.responses import StreamingResponse
 
-from app.api.dependencies import get_pipeline, get_storage
+from app.api.dependencies import get_storage
 from app.models.api import (
     FollowUpAnswerRequest,
     FollowUpQuestion,
@@ -21,9 +26,11 @@ from app.models.api import (
     ProposalChatResponse,
     RefineRequest,
 )
-from app.models.schemas import AgentContext, RankedProposal, UserPreferences
-from app.services.errors import PipelineError
-from app.services.pipeline import PipelineRunner
+from app.models.schemas import RankedProposal, UserPreferences
+from app.planner.intake import FOLLOW_UP_QUESTIONS
+from app.planner.orchestrator import plan as run_plan
+from app.planner.ranking import RefinementHints
+from app.planner.types import PlanEvent, PlanResult
 from app.storage.file_storage import FileStorage
 
 router = APIRouter()
@@ -33,15 +40,9 @@ router = APIRouter()
 # Hilfsfunktionen
 # ------------------------------------------------------------------
 
-# Rückfrage-Felder (muss mit intake.py _QUESTIONS synchron sein)
-_QUESTION_FIELDS = {
-    "startort": "Von wo startest du deine Reise? (z.B. 'Oldenburg', 'Berlin')",
-    "reisezeitraum": "Wann möchtest du ungefähr reisen? (z.B. 'Ende Juni', '15.-25. Juli')",
-}
-
 
 def _build_raw_input(req: PlanRequest) -> dict[str, str]:
-    """Baut raw_input aus einem PlanRequest."""
+    """PlanRequest → raw_input Dict für den Planner."""
     raw: dict[str, str] = {"modus": req.modus.value}
     if req.freitext:
         raw["freitext"] = req.freitext
@@ -56,42 +57,53 @@ def _build_raw_input(req: PlanRequest) -> dict[str, str]:
     return raw
 
 
-def _build_plan_response(context: AgentContext) -> PlanResponse:
-    """Baut eine PlanResponse aus dem AgentContext."""
-    # Strukturierte Rückfragen mit Feldnamen
-    follow_up_fields = []
-    for q in context.follow_up_questions:
-        field = next((f for f, text in _QUESTION_FIELDS.items() if text == q), "unknown")
-        follow_up_fields.append(FollowUpQuestion(field=field, question=q))
+def _build_plan_response(result: PlanResult) -> PlanResponse:
+    """PlanResult → PlanResponse (FastAPI-Modell). Füllt follow_up_fields
+    auf Basis der bekannten Frage-Texte."""
+    # Umgekehrtes Lookup: Text → Feldname
+    text_to_field = {text: field for field, text in FOLLOW_UP_QUESTIONS.items()}
+
+    follow_up_fields = [
+        FollowUpQuestion(field=text_to_field.get(q, "unknown"), question=q)
+        for q in result.follow_up_questions
+    ]
 
     return PlanResponse(
-        session_id=context.session_id,
-        ranked_proposals=context.ranked_proposals,
-        follow_up_questions=context.follow_up_questions,
+        session_id=result.session_id,
+        ranked_proposals=result.ranked_proposals,
+        follow_up_questions=result.follow_up_questions,
         follow_up_fields=follow_up_fields,
-        warnings=context.warnings,
+        warnings=result.warnings,
     )
 
 
-async def _save_session(storage: FileStorage, context: AgentContext) -> None:
-    """Speichert den Context als Session wenn Ergebnisse vorhanden."""
-    if context.session_request:
-        await storage.write_json(
-            "sessions",
-            context.session_id,
-            context.model_dump(mode="json", exclude_none=True, exclude={"storage"}),
-        )
+# SSE-Event-Übersetzung: Stage-Namen → Frontend-kompatible Agent-Namen
+_STAGE_TO_AGENT = {
+    "intake": "IntakeAgent",
+    "preferences": "PreferenceAgent",
+    "catalog": "CatalogLoader",
+    "regions": "RegionAgent",
+    "season": "SeasonAgent",
+    "transport": "TransportAgent",
+    "booking": "BookingValidationAgent",
+    "ranking": "RankingAgent",
+    "persist": "LoggingAgent",
+}
+
+
+def _sse(event: str, data: dict) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
 # ------------------------------------------------------------------
-# Health
+# Health + Branch + Settings
 # ------------------------------------------------------------------
 
 
 @router.get("/health")
 async def health() -> dict:
     from app.llm.client import is_llm_available
-    return {"status": "ok", "version": "0.3.0", "llm_available": is_llm_available()}
+    return {"status": "ok", "version": "0.4.0", "llm_available": is_llm_available()}
 
 
 @router.get("/branch")
@@ -110,7 +122,6 @@ async def branch_info() -> dict:
         else:
             branch = f"detached@{content[:8]}"
 
-    # Architektur-Zuordnung — Frontend rendert die Details
     if branch == "main":
         architecture = "agent-pipeline"
     elif branch.startswith("refactor/parallel-planner"):
@@ -121,49 +132,43 @@ async def branch_info() -> dict:
     return {"branch": branch, "architecture": architecture}
 
 
-# ------------------------------------------------------------------
-# Settings
-# ------------------------------------------------------------------
-
-
 @router.post("/settings/api-key")
 async def set_api_key(body: dict) -> dict:
     """Setzt den Anthropic API-Key zur Laufzeit."""
     import os
     from pathlib import Path
+
     from app.llm import client as llm_module
 
     key = body.get("key", "").strip()
     if not key or not key.startswith("sk-ant-"):
         return {"success": False, "error": "Ungültiger Key. Muss mit 'sk-ant-' beginnen."}
 
-    # In Umgebung setzen (sofort wirksam)
     os.environ["ANTHROPIC_API_KEY"] = key
-
-    # Client-Cache zurücksetzen
     llm_module._client = None
     llm_module._client_checked = False
 
-    # Optional: in .env speichern für Persistenz
     env_path = Path(__file__).resolve().parent.parent.parent / ".env"
     try:
         lines = []
         if env_path.exists():
-            lines = [l for l in env_path.read_text().splitlines() if not l.startswith("ANTHROPIC_API_KEY")]
+            lines = [
+                l for l in env_path.read_text().splitlines()
+                if not l.startswith("ANTHROPIC_API_KEY")
+            ]
         lines.append(f"ANTHROPIC_API_KEY={key}")
         env_path.write_text("\n".join(lines) + "\n")
     except Exception:
-        pass  # Nicht kritisch — Key ist trotzdem in-memory aktiv
+        pass
 
     available = llm_module.is_llm_available()
     return {"success": available, "llm_available": available}
 
 
 # ------------------------------------------------------------------
-# Interview
+# Interview (eigenes Feature, nicht Teil der Pipeline)
 # ------------------------------------------------------------------
 
-# In-Memory Interview-Sessions (lightweight, kein Storage nötig)
 _interview_sessions: dict[str, "InterviewState"] = {}
 
 
@@ -172,31 +177,24 @@ async def interview(
     req: InterviewRequest,
     storage: FileStorage = Depends(get_storage),
 ) -> InterviewResponse:
-    """Führt einen Interview-Schritt durch.
-
-    Erste Nachricht: session_id=null → neues Interview.
-    Folgenachrichten: session_id aus vorheriger Antwort.
-    """
-    from app.agents.interview import InterviewState, interview_step
+    """Führt einen Interview-Schritt durch."""
     from datetime import date
 
-    # Session laden oder neu erstellen
+    from app.agents.interview import InterviewState, interview_step
+
     sid = req.session_id or f"interview-{date.today().isoformat()}-{len(_interview_sessions)}"
-    if sid in _interview_sessions:
-        state = _interview_sessions[sid]
-    else:
+    state = _interview_sessions.get(sid)
+    if state is None:
         state = InterviewState()
-        # Erste Willkommensnachricht
         state.messages.append({
             "role": "assistant",
             "text": "Hey! Ich helfe dir eine Trekking-Tour zu planen. "
-                    "Erzähl mir einfach was dir vorschwebt — wann, wo, wie wild?"
+                    "Erzähl mir einfach was dir vorschwebt — wann, wo, wie wild?",
         })
 
     state = await interview_step(state, req.message)
     _interview_sessions[sid] = state
 
-    # Wenn complete: Interview-Daten auch als Session speichern
     if state.is_complete:
         await storage.write_json("sessions", sid, {
             "raw_input": state.extracted,
@@ -205,7 +203,12 @@ async def interview(
 
     return InterviewResponse(
         session_id=sid,
-        messages=[InterviewMessage(role=m["role"], text=m["text"], options=m.get("options", [])) for m in state.messages],
+        messages=[
+            InterviewMessage(
+                role=m["role"], text=m["text"], options=m.get("options", [])
+            )
+            for m in state.messages
+        ],
         extracted=state.extracted,
         is_complete=state.is_complete,
     )
@@ -214,36 +217,25 @@ async def interview(
 @router.post("/interview/{session_id}/plan", response_model=PlanResponse)
 async def interview_to_plan(
     session_id: str,
-    pipeline: PipelineRunner = Depends(get_pipeline),
     storage: FileStorage = Depends(get_storage),
 ) -> PlanResponse:
-    """Startet die Pipeline mit den Interview-Ergebnissen."""
+    """Startet den Planner mit den Interview-Ergebnissen."""
     state = _interview_sessions.get(session_id)
-    if not state:
+    if state is not None:
+        raw_input = dict(state.extracted)
+        user_msgs = [m["text"] for m in state.messages if m["role"] == "user"]
+        if user_msgs:
+            raw_input["freitext"] = " ".join(user_msgs)
+    else:
         data = await storage.read_json("sessions", session_id)
         if not data:
             raise HTTPException(status_code=404, detail="Interview nicht gefunden")
         raw_input = data.get("raw_input", {})
-    else:
-        raw_input = dict(state.extracted)
 
-    # Freitext aus allen User-Nachrichten zusammenbauen
-    if state:
-        user_msgs = [m["text"] for m in state.messages if m["role"] == "user"]
-        raw_input["freitext"] = " ".join(user_msgs)
+    raw_input.setdefault("modus", "planung")
 
-    if "modus" not in raw_input:
-        raw_input["modus"] = "planung"
-
-    context = AgentContext(raw_input=raw_input, session_id=session_id)
-
-    try:
-        context = await pipeline.run(context)
-    except PipelineError as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
-
-    await _save_session(storage, context)
-    return _build_plan_response(context)
+    result = await run_plan(raw_input, storage=storage, session_id=session_id)
+    return _build_plan_response(result)
 
 
 # ------------------------------------------------------------------
@@ -254,64 +246,61 @@ async def interview_to_plan(
 @router.post("/plan", response_model=PlanResponse)
 async def plan(
     req: PlanRequest,
-    pipeline: PipelineRunner = Depends(get_pipeline),
     storage: FileStorage = Depends(get_storage),
 ) -> PlanResponse:
-    """Startet einen Pipeline-Durchlauf und gibt Ergebnisse zurück."""
-    context = AgentContext(raw_input=_build_raw_input(req))
-
+    """Startet einen Planungs-Lauf (parallel) und gibt Ergebnisse zurück."""
     try:
-        context = await pipeline.run(context)
-    except PipelineError as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
-
-    await _save_session(storage, context)
-    return _build_plan_response(context)
+        result = await run_plan(_build_raw_input(req), storage=storage)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Planungsfehler: {exc}") from exc
+    return _build_plan_response(result)
 
 
 @router.post("/plan/stream")
 async def plan_stream(
     req: PlanRequest,
-    pipeline: PipelineRunner = Depends(get_pipeline),
     storage: FileStorage = Depends(get_storage),
 ) -> StreamingResponse:
-    """Pipeline mit SSE-Streaming — sendet Events pro Agent."""
-    context = AgentContext(raw_input=_build_raw_input(req))
+    """Planung mit SSE-Streaming — sendet agent_*-Events pro Stage."""
+    raw_input = _build_raw_input(req)
     queue: asyncio.Queue[str | None] = asyncio.Queue()
 
-    def _sse(event: str, data: dict) -> str:
-        return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
-
-    total = len(pipeline.agent_classes)
-
-    async def callback(agent_name: str, status: str, elapsed: float | None) -> None:
-        await queue.put(_sse(f"agent_{status}", {
+    async def on_event(event: PlanEvent) -> None:
+        agent_name = _STAGE_TO_AGENT.get(event.stage, event.stage)
+        payload = {
             "agent": agent_name,
-            "status": status,
-            "elapsed": round(elapsed, 3) if elapsed else None,
-            "total": total,
-        }))
+            "status": event.type,
+            "elapsed": (
+                round(event.elapsed_seconds, 3)
+                if event.elapsed_seconds is not None
+                else None
+            ),
+            "stage": event.stage,
+        }
+        if event.detail:
+            payload["detail"] = event.detail
+        await queue.put(_sse(f"agent_{event.type}", payload))
 
-    async def run_pipeline() -> None:
+    async def run_and_stream() -> None:
         try:
-            nonlocal context
-            context = await pipeline.run(context, on_event=callback)
-            await _save_session(storage, context)
-            resp = _build_plan_response(context)
-            await queue.put(_sse("pipeline_done", resp.model_dump(mode="json")))
-        except PipelineError as exc:
+            result = await run_plan(raw_input, storage=storage, on_event=on_event)
+            response = _build_plan_response(result)
+            await queue.put(_sse("pipeline_done", response.model_dump(mode="json")))
+        except Exception as exc:
             await queue.put(_sse("pipeline_error", {"error": str(exc)}))
         finally:
-            await queue.put(None)  # Sentinel: Stream beenden
+            await queue.put(None)
 
     async def event_generator():
-        task = asyncio.create_task(run_pipeline())
-        while True:
-            msg = await queue.get()
-            if msg is None:
-                break
-            yield msg
-        await task  # Sicherstellen dass der Task sauber abgeschlossen ist
+        task = asyncio.create_task(run_and_stream())
+        try:
+            while True:
+                msg = await queue.get()
+                if msg is None:
+                    break
+                yield msg
+        finally:
+            await task
 
     return StreamingResponse(
         event_generator(),
@@ -329,30 +318,17 @@ async def plan_stream(
 async def answer_follow_up(
     session_id: str,
     req: FollowUpAnswerRequest,
-    pipeline: PipelineRunner = Depends(get_pipeline),
     storage: FileStorage = Depends(get_storage),
 ) -> PlanResponse:
-    """Beantwortet Rückfragen und startet die Pipeline erneut."""
-    # Vorherigen Context laden
+    """Beantwortet Rückfragen und startet den Planner erneut."""
     data = await storage.read_json("sessions", session_id)
-    raw_input: dict[str, str] = {}
+    raw_input: dict[str, str] = dict(data.get("raw_input", {})) if data else {}
 
-    if data and "raw_input" in data:
-        raw_input = data["raw_input"]
-
-    # Antworten in raw_input mergen
     for field, answer in req.answers.items():
         raw_input[field] = answer
 
-    context = AgentContext(raw_input=raw_input, session_id=session_id)
-
-    try:
-        context = await pipeline.run(context)
-    except PipelineError as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
-
-    await _save_session(storage, context)
-    return _build_plan_response(context)
+    result = await run_plan(raw_input, storage=storage, session_id=session_id)
+    return _build_plan_response(result)
 
 
 # ------------------------------------------------------------------
@@ -375,7 +351,6 @@ async def proposal_chat(
     if data is None:
         raise HTTPException(status_code=404, detail="Session nicht gefunden")
 
-    # Vorschlag finden
     proposals = data.get("ranked_proposals", [])
     proposal_data = next((p for p in proposals if p.get("rang") == rang), None)
     if proposal_data is None:
@@ -383,19 +358,24 @@ async def proposal_chat(
 
     proposal = RankedProposal.model_validate(proposal_data)
 
-    from app.prompts.proposal_chat import build_chat_prompt
     from app.llm.client import llm_complete
+    from app.prompts.proposal_chat import build_chat_prompt
 
     system_prompt = build_chat_prompt(proposal)
     answer = await llm_complete(system=system_prompt, user_message=req.question)
 
     if answer is None:
+        buchbarkeit_txt = (
+            proposal.vorschlag.buchbarkeit.begruendung
+            if proposal.vorschlag.buchbarkeit
+            else "?"
+        )
         answer = (
             f"**{proposal.vorschlag.titel}**\n\n"
             f"LLM nicht verfügbar (ANTHROPIC_API_KEY nicht gesetzt). "
             f"Hier die verfügbaren Daten:\n\n"
             f"- Saison: {proposal.vorschlag.saison.warum_jetzt}\n"
-            f"- Buchbarkeit: {proposal.vorschlag.buchbarkeit.begruendung if proposal.vorschlag.buchbarkeit else '?'}\n"
+            f"- Buchbarkeit: {buchbarkeit_txt}\n"
             f"- Score: {proposal.punktzahl}"
         )
 
@@ -403,7 +383,7 @@ async def proposal_chat(
 
 
 # ------------------------------------------------------------------
-# Refine
+# Refine (iterative Verfeinerung)
 # ------------------------------------------------------------------
 
 
@@ -411,36 +391,54 @@ async def proposal_chat(
 async def refine(
     session_id: str,
     req: RefineRequest,
-    pipeline: PipelineRunner = Depends(get_pipeline),
     storage: FileStorage = Depends(get_storage),
 ) -> PlanResponse:
-    """Verfeinert die Ergebnisse: Behalten/Verwerfen + Freitext."""
+    """Verfeinert Ergebnisse: Ränge behalten/verwerfen + optionaler Freitext."""
     data = await storage.read_json("sessions", session_id)
     if data is None:
         raise HTTPException(status_code=404, detail="Session nicht gefunden")
 
-    # Context aus gespeicherter Session rekonstruieren
-    raw_input = data.get("raw_input", {})
-    context = AgentContext(
-        raw_input=raw_input,
-        session_id=session_id,
-        kept_proposals=req.keep,
-        discarded_proposals=req.discard,
-        refinement_text=req.refinement,
-        iteration=data.get("iteration", 0) + 1,
+    raw_input = dict(data.get("raw_input", {}))
+    if req.refinement:
+        # Freitext an bestehenden Freitext anhängen
+        existing = raw_input.get("freitext", "")
+        raw_input["freitext"] = f"{existing} {req.refinement}".strip()
+
+    # Ränge → Regions-Namen aus der vorherigen Session auflösen
+    previous_proposals = data.get("ranked_proposals", [])
+    rang_to_region: dict[int, str] = {}
+    for p in previous_proposals:
+        rang = p.get("rang")
+        name = p.get("vorschlag", {}).get("region", {}).get("name")
+        if rang and name:
+            rang_to_region[rang] = name
+
+    kept_names = frozenset(
+        rang_to_region[r] for r in req.keep if r in rang_to_region
+    )
+    discarded_names = frozenset(
+        rang_to_region[r] for r in req.discard if r in rang_to_region
     )
 
-    try:
-        context = await pipeline.run(context)
-    except PipelineError as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    refinement = RefinementHints(
+        kept_region_names=kept_names,
+        discarded_region_names=discarded_names,
+    )
 
-    await _save_session(storage, context)
-    return _build_plan_response(context)
+    iteration = data.get("iteration", 0) + 1
+
+    result = await run_plan(
+        raw_input,
+        storage=storage,
+        session_id=session_id,
+        refinement=refinement,
+        iteration=iteration,
+    )
+    return _build_plan_response(result)
 
 
 # ------------------------------------------------------------------
-# Sessions
+# Sessions (Read-Only)
 # ------------------------------------------------------------------
 
 

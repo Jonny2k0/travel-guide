@@ -68,6 +68,7 @@ async def plan(
     on_event: EventCallback | None = None,
     refinement: RefinementHints | None = None,
     session_id: str | None = None,
+    iteration: int = 0,
 ) -> PlanResult:
     """Führt eine komplette Planung durch.
 
@@ -152,7 +153,15 @@ async def plan(
 
     # ---- Phase 7: Persist ----
     log = build_session_log(session_request, candidates, ranked, prefs)
-    await _run_stage("persist", save_session(storage, sid, log), on_event)
+    extra = {
+        "session_id": sid,
+        "raw_input": raw_input,
+        "ranked_proposals": [rp.model_dump(mode="json") for rp in ranked],
+        "iteration": iteration,
+    }
+    await _run_stage(
+        "persist", save_session(storage, sid, log, extra=extra), on_event
+    )
 
     return PlanResult(
         session_id=sid,
