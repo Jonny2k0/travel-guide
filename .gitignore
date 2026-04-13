@@ -4,23 +4,45 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+.tox/
+
+# Test/Coverage/Linter-Caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
 
 # Virtual environment
 .venv/
+venv/
+env/
 
 # IDE
 .idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
 
 # Secrets
 .env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Claude Code user-local
+.claude/settings.local.json
 
 # Runtime-Daten
 data/sessions/
 data/logs/
 data/trip_history/
-
-# Claude Code user-local
-.claude/settings.local.json
-
-# Pytest
-.pytest_cache/
